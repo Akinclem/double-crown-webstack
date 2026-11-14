@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { UserCheck, UserX, Shield, Plus, Search, Loader2, ArrowLeft, KeyRound } from "lucide-react";
 import { motion } from "framer-motion";
+import { csrfFetch } from "@/lib/client-csrf";
 
 interface AdminUser {
     id: string;
@@ -54,7 +55,7 @@ export default function AdminUsersPage() {
         setCreating(true);
         setError(null);
         try {
-            const res = await fetch("/api/admin/staff", {
+            const res = await csrfFetch("/api/admin/staff", {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(form),
@@ -75,7 +76,7 @@ export default function AdminUsersPage() {
 
     const toggleActive = async (userId: string, currentActive: boolean) => {
         try {
-            const res = await fetch(`/api/admin/staff/${userId}`, {
+            const res = await csrfFetch(`/api/admin/staff/${userId}`, {
                 method: "PATCH",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ active: !currentActive }),
@@ -249,7 +250,7 @@ export default function AdminUsersPage() {
                                     value={form.email}
                                     onChange={(e) => setForm({ ...form, email: e.target.value })}
                                     className="w-full rounded-xl border border-gray-300 px-3 py-2 text-xs focus:ring-2 focus:ring-purple-500 outline-none"
-                                    placeholder="sarah@carebusiness.com"
+                                    placeholder="coordinator@dccare.uk"
                                 />
                             </div>
 

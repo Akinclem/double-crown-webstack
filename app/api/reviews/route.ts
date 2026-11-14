@@ -4,14 +4,15 @@ import { checkFormRateLimit } from "@/lib/rate-limit";
 import { hasStrictSameOrigin } from "@/lib/csrf";
 import { getCurrentUser } from "@/lib/auth";
 
-export async function GET(_req: NextRequest) {
+export async function GET(req: NextRequest) {
     try {
         const user = await getCurrentUser();
-        const approvedOnly = !user;
+        const forceApproved = req.nextUrl.searchParams.get("approved") === "true";
+        const approvedOnly = forceApproved || !user;
 
         const reviews = await prisma.review.findMany({
             where: approvedOnly ? { approved: true } : undefined,
-            orderBy: { createdAt: "desc" },
+            orderBy: [{ featured: "desc" }, { createdAt: "desc" }],
         });
         return NextResponse.json(reviews);
     } catch (error) {

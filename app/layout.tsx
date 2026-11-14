@@ -21,59 +21,62 @@ const playfair = Playfair_Display({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0056b3",
+  themeColor: "#004aad",
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
   title: {
-    default: "Care Business Group — Premier Home Care & Live-In Care in Scotland & Glasgow",
-    template: "%s | Care Business Group",
+    default: "Double Crown Healthcare Limited — Premier Home Care & Housing Support in Scotland",
+    template: "%s | Double Crown Healthcare Limited",
   },
   description:
-    "Care Business Group is Scotland's leading home care provider. Offering 24/7 live-in care, domiciliary care, dementia care, and specialist nursing in Glasgow, Edinburgh, and across Scotland, UK.",
+    "Double Crown Healthcare Limited provides high-quality, compassionate home care and housing support services in Beith, Renfrewshire, North Ayrshire, and Glasgow, Scotland, UK.",
+  authors: [{ name: "PrimeClovis Management Solutions and Technologies" }],
+  creator: "PrimeClovis Management Solutions and Technologies",
+  publisher: "Double Crown Healthcare Limited",
   keywords: [
     "best care company in Scotland",
-    "best home care company Glasgow",
-    "top care company UK",
+    "Double Crown Healthcare",
+    "Double Crown Healthcare Beith",
+    "home care Renfrewshire",
+    "housing support North Ayrshire",
     "domiciliary care Scotland",
-    "24/7 live-in care Glasgow",
-    "care at home Scotland",
+    "care at home Beith",
     "elderly home care Glasgow",
-    "dementia care specialists Scotland",
-    "respite care provider Glasgow",
-    "complex clinical nursing care Scotland",
-    "home care services Scotland",
-    "Care Business Group",
+    "dementia care Renfrewshire",
+    "respite care Beith",
+    "complex care Ayrshire",
+    "Olamide Adekanmbi care manager",
   ],
-  metadataBase: new URL("https://www.carebusiness.com"),
+  metadataBase: new URL("https://dccare.uk"),
   alternates: {
-    canonical: "https://www.carebusiness.com/",
+    canonical: "https://dccare.uk/",
   },
   openGraph: {
     type: "website",
-    siteName: "Care Business Group",
+    siteName: "Double Crown Healthcare Limited",
     locale: "en_GB",
-    title: "Care Business Group — Best Home Care Provider in Scotland & UK",
+    title: "Double Crown Healthcare Limited — Best Home Care & Housing Support in Scotland",
     description:
-      "High-grade home care, domiciliary care, 24/7 live-in care, and complex nursing support across Glasgow and Scotland.",
-    url: "https://www.carebusiness.com",
+      "High-grade home care, domiciliary care, housing support, and companion care across Beith, Renfrewshire, North Ayrshire, and Glasgow.",
+    url: "https://dccare.uk",
     images: [
       {
-        url: "/images/og-default.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Care Business Group — Premier Care Provider in Scotland",
+        url: "/care_logo.png",
+        width: 512,
+        height: 512,
+        alt: "Double Crown Healthcare Limited — Premier Care Provider in Scotland",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Care Business Group — Best Home Care Provider in Scotland & UK",
+    title: "Double Crown Healthcare Limited — Best Home Care & Housing Support in Scotland",
     description:
-      "Compassionate domiciliary care, 24/7 live-in care, and specialist nursing across Scotland.",
-    images: ["/images/og-default.jpg"],
+      "Compassionate domiciliary care and housing support across Beith, Renfrewshire, North Ayrshire, and Glasgow.",
+    images: ["/care_logo.png"],
   },
   robots: {
     index: true,
@@ -87,7 +90,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "CareBusiness Care",
+    title: "Double Crown Care",
   },
 };
 
@@ -97,13 +100,29 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const websiteSchema = getWebsiteSchema();
 
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${playfair.variable}`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var savedTheme = localStorage.getItem('dc-theme');
+                  if (savedTheme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                  } else if (savedTheme === 'light') {
+                    document.documentElement.classList.remove('dark');
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
       </head>
-      <body className="font-body antialiased overflow-x-hidden w-full max-w-full">
+      <body className="font-body antialiased overflow-x-hidden w-full max-w-full transition-colors duration-300">
         <JsonLd data={orgSchema} />
         <JsonLd data={faqSchema} />
         <JsonLd data={websiteSchema} />
@@ -115,21 +134,41 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </main>
         <SiteFooter />
         <LazyClientComponents />
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              if ('serviceWorker' in navigator) {
-                window.addEventListener('load', function() {
-                  navigator.serviceWorker.register('/sw.js').catch(function(err) {
-                    console.error('ServiceWorker registration failed: ', err);
+        {process.env.NODE_ENV === "production" ? (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `
+                if ('serviceWorker' in navigator) {
+                  window.addEventListener('load', function() {
+                    navigator.serviceWorker.register('/sw.js').catch(function(err) {
+                      console.error('ServiceWorker registration failed: ', err);
+                    });
                   });
-                });
-              }
-            `,
-          }}
-        />
+                }
+              `,
+            }}
+          />
+        ) : (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `
+                if ('serviceWorker' in navigator) {
+                  navigator.serviceWorker.getRegistrations().then(function(registrations) {
+                    for (let registration of registrations) {
+                      registration.unregister().then(function(success) {
+                        if (success) {
+                          console.log('Stale dev ServiceWorker unregistered successfully.');
+                          window.location.reload();
+                        }
+                      });
+                    }
+                  });
+                }
+              `,
+            }}
+          />
+        )}
       </body>
     </html>
   );
 }
-

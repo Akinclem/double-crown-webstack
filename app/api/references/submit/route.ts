@@ -89,7 +89,7 @@ export async function POST(req: NextRequest) {
         const requestId = verifyReferenceToken(token);
         if (!requestId) {
             return NextResponse.json(
-                { error: "Invalid or expired token. Please contact Care Business Group for a new link." },
+                { error: "Invalid or expired token. Please contact Double Crown Healthcare for a new link." },
                 { status: 403 }
             );
         }

@@ -1,6 +1,6 @@
 /**
  * ATS (Applicant Tracking System) Screening Engine
- * Scores and screens job applications for Care Business Group.
+ * Scores and screens job applications for Double Crown Healthcare.
  *
  * Scoring is out of 100 points across 7 weighted categories.
  * Mandatory disqualifiers (e.g. no right to work) trigger auto-rejection.

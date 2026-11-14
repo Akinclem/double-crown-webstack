@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { csrfFetch } from "@/lib/client-csrf";
 
 export default function PrivacyAdminPage() {
     const [searchEmail, setSearchEmail] = useState("");
@@ -32,7 +33,7 @@ export default function PrivacyAdminPage() {
 
         setLoading(true);
         try {
-            const res = await fetch(`/api/privacy/dsar`, {
+            const res = await csrfFetch(`/api/privacy/dsar`, {
                 method: "DELETE",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ email: searchEmail })

@@ -1,46 +1,32 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { Shield, Heart, Clock, Users, Award, ArrowRight, CircleCheck, Sparkles } from "lucide-react";
-import { SITE, SERVICES } from "@/lib/constants";
+import {
+  Shield,
+  Heart,
+  Clock,
+  Users,
+  Award,
+  ArrowRight,
+  Sparkles,
+  HeartHandshake,
+  CheckCircle2,
+  Phone,
+} from "lucide-react";
+import { SERVICES, SITE } from "@/lib/constants";
 import { ScrollReveal, ScrollRevealGroup, ScrollRevealItem } from "@/components/ui/ScrollReveal";
-import { TestimonialCarousel } from "@/components/ui/TestimonialCarousel";
-import { TiltCard } from "@/components/ui/TiltCard";
+import { InfiniteMovingCards } from "@/components/ui/InfiniteMovingCards";
+import { cn } from "@/lib/utils";
+import { LiquidGlassCard, LiquidGlassPill, LiquidGlassButton } from "@/components/ui/LiquidGlass";
 
 const TRUST_BADGES = [
   { label: "Free Assessment", desc: "No-obligation care assessment" },
   { label: "Person-Centred", desc: "Care shaped around you" },
-  { label: "Registered in Scotland", desc: "Company No. 12345678" },
-  { label: "Responsive", desc: "Prompt communication" },
-];
-
-const WHY_POINTS = [
-  {
-    icon: Shield,
-    title: "Person-Centred Approach",
-    desc: "Every care package is shaped around the individual — their needs, routines, preferences and the level of support required.",
-    gradient: "from-CareBusiness-500 to-CareBusiness-600",
-  },
-  {
-    icon: Heart,
-    title: "Respect and Dignity",
-    desc: "We believe good care protects dignity, supports independence and values each person as an individual.",
-    gradient: "from-peak-500 to-sunset-500",
-  },
-  {
-    icon: Clock,
-    title: "Flexible Support",
-    desc: "Needs can change over time. Our service is designed to adapt so support remains suitable as circumstances evolve.",
-    gradient: "from-gold-400 to-sunset-500",
-  },
-  {
-    icon: Users,
-    title: "Committed Staff",
-    desc: "Our carers are selected and supported to deliver care that is professional, compassionate and responsive.",
-    gradient: "from-care-500 to-care-600",
-  },
+  { label: "Care Inspectorate Registered", desc: "Registration CS2025000100" },
+  { label: "Staff Teams", desc: "Renfrewshire & North Ayrshire" },
 ];
 
 const SERVICE_ICONS: Record<string, React.ElementType> = {
@@ -52,14 +38,63 @@ const SERVICE_ICONS: Record<string, React.ElementType> = {
   Users: Users,
 };
 
-const SERVICE_COLORS = [
-  { bg: "bg-CareBusiness-100", text: "text-CareBusiness-600", hover: "group-hover:bg-CareBusiness-600", border: "hover:border-CareBusiness-300", shadow: "hover:shadow-CareBusiness-500/10" },
-  { bg: "bg-sunset-500/10", text: "text-sunset-500", hover: "group-hover:bg-sunset-500", border: "hover:border-sunset-300", shadow: "hover:shadow-sunset-500/10" },
-  { bg: "bg-care-500/10", text: "text-care-600", hover: "group-hover:bg-care-600", border: "hover:border-care-300", shadow: "hover:shadow-care-500/10" },
-  { bg: "bg-peak-500/10", text: "text-peak-500", hover: "group-hover:bg-peak-500", border: "hover:border-peak-300", shadow: "hover:shadow-peak-500/10" },
-  { bg: "bg-gold-400/10", text: "text-gold-500", hover: "group-hover:bg-gold-500", border: "hover:border-gold-300", shadow: "hover:shadow-gold-400/10" },
-  { bg: "bg-CareBusiness-100", text: "text-CareBusiness-600", hover: "group-hover:bg-CareBusiness-600", border: "hover:border-CareBusiness-300", shadow: "hover:shadow-CareBusiness-500/10" },
-];
+const SERVICE_PILLARS_META: Record<string, {
+  color: "blue" | "red" | "yellow";
+  lipGradient: string;
+  podBg: string;
+  titleColor: string;
+  badgeText: string;
+  badgeBg: string;
+  badgeColor: string;
+  btnBorder: string;
+  btnBg: string;
+  btnText: string;
+  hoverBorder: string;
+  hoverShadow: string;
+}> = {
+  "domiciliary-care": {
+    color: "blue",
+    lipGradient: "from-[#004aad] to-[#2563eb]",
+    podBg: "bg-gradient-to-br from-[#0056cc] to-[#004aad] shadow-[inset_2px_2px_4px_rgba(255,255,255,0.5),0_10px_22px_rgba(0,74,173,0.35)]",
+    titleColor: "text-[#004aad]",
+    badgeText: "Crown Blue",
+    badgeBg: "bg-blue-50 border-blue-200",
+    badgeColor: "text-[#004aad]",
+    btnBorder: "border-blue-200",
+    btnBg: "bg-blue-50/90 group-hover:bg-[#004aad]",
+    btnText: "text-[#004aad] group-hover:text-white",
+    hoverBorder: "hover:border-blue-400",
+    hoverShadow: "hover:shadow-[0_20px_45px_-10px_rgba(0,74,173,0.22)]",
+  },
+  "live-in-care": {
+    color: "red",
+    lipGradient: "from-[#e61937] to-[#ff3355]",
+    podBg: "bg-gradient-to-br from-[#ff2a4a] to-[#e61937] shadow-[inset_2px_2px_4px_rgba(255,255,255,0.5),0_10px_22px_rgba(230,25,55,0.35)]",
+    titleColor: "text-[#be123c]",
+    badgeText: "Royal Red",
+    badgeBg: "bg-red-50 border-red-200",
+    badgeColor: "text-[#be123c]",
+    btnBorder: "border-red-200",
+    btnBg: "bg-red-50/90 group-hover:bg-[#e61937]",
+    btnText: "text-[#be123c] group-hover:text-white",
+    hoverBorder: "hover:border-red-400",
+    hoverShadow: "hover:shadow-[0_20px_45px_-10px_rgba(230,25,55,0.22)]",
+  },
+  "supported-living": {
+    color: "yellow",
+    lipGradient: "from-[#d97706] to-[#fbbf24]",
+    podBg: "bg-gradient-to-br from-[#f59e0b] to-[#d97706] shadow-[inset_2px_2px_4px_rgba(255,255,255,0.6),0_10px_22px_rgba(245,158,11,0.4)]",
+    titleColor: "text-[#b45309]",
+    badgeText: "Crown Gold",
+    badgeBg: "bg-amber-50 border-amber-200",
+    badgeColor: "text-[#b45309]",
+    btnBorder: "border-amber-200",
+    btnBg: "bg-amber-50/90 group-hover:bg-[#d97706]",
+    btnText: "text-[#b45309] group-hover:text-white",
+    hoverBorder: "hover:border-amber-400",
+    hoverShadow: "hover:shadow-[0_20px_45px_-10px_rgba(245,158,11,0.25)]",
+  },
+};
 
 interface Testimonial {
   quote: string;
@@ -69,6 +104,7 @@ interface Testimonial {
 }
 
 export function HomePageClient({ testimonials }: { testimonials: Testimonial[] }) {
+  const [activePillar, setActivePillar] = useState<"all" | "domiciliary-care" | "live-in-care" | "supported-living">("all");
   const reduceMotion = useReducedMotion();
   const entrance = {
     duration: reduceMotion ? 0 : 0.45,
@@ -78,169 +114,352 @@ export function HomePageClient({ testimonials }: { testimonials: Testimonial[] }
 
   return (
     <>
-      {/* ══════════ HERO ══════════ */}
-      <section className="relative bg-gradient-to-br from-navy-950 via-navy-900 to-CareBusiness-900 text-white overflow-hidden">
-        {/* Animated gradient mesh */}
-        <div className="absolute inset-0 gradient-mesh" />
-        <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/10 to-transparent" aria-hidden="true" />
-        <div className="absolute inset-0 opacity-[0.03] dot-grid dot-grid-lg" aria-hidden="true" />
+      {/* ══════════ HERO SECTION (FULL-WIDTH SPLIT BENTO SHOWCASE) ══════════ */}
+      <section className="relative bg-[#f8fafc] text-slate-900 overflow-hidden py-12 sm:py-16 lg:py-20 border-b border-slate-200/60">
+        {/* Subtle Apple-style multi-color radial ambient glows */}
+        <div className="absolute -top-32 -left-32 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/2 -right-32 w-96 h-96 bg-rose-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-32 left-1/3 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute inset-0 opacity-[0.02] dot-grid dot-grid-lg" aria-hidden="true" />
 
-        <div className="relative mx-auto max-w-site px-4 sm:px-6 lg:px-8 py-12 sm:py-20 lg:py-24">
-          <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
-            <div className="flex-1 max-w-3xl">
-              {/* Badge */}
-              <div className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-1.5 text-sm text-CareBusiness-300 mb-4 sm:mb-6 backdrop-blur-sm">
-                <Heart className="h-4 w-4" />
-                Compassionate Home Care
+        <div className="relative mx-auto max-w-site px-4 sm:px-6 lg:px-8 w-full">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            {/* Left Column: Headline, Description & Actions */}
+            <div className="lg:col-span-7 flex flex-col justify-center">
+              <div>
+                {/* Apple Liquid Glass Badges Row */}
+                <div className="flex flex-wrap items-center gap-2.5 mb-6">
+                  <LiquidGlassPill dotColor="bg-[#004aad]" glow>
+                    Registration CS2025000100
+                  </LiquidGlassPill>
+                  <LiquidGlassPill dotColor="bg-[#e61937]">
+                    24/7 Rapid Response
+                  </LiquidGlassPill>
+                  <LiquidGlassPill dotColor="bg-[#f59e0b]">
+                    Care Inspectorate Rated
+                  </LiquidGlassPill>
+                </div>
+
+                {/* Heading with Vivid Spectrum Accent Text */}
+                <h1 className="font-display text-[2.4rem] sm:text-5xl lg:text-[3.4rem] xl:text-[3.9rem] font-bold leading-[1.1] mb-6 text-slate-900">
+                  Compassionate Care, <br className="hidden sm:inline" />
+                  <span className="text-[#004aad]">Empowered</span>{" "}
+                  <span className="text-[#e61937]">Safety</span> &amp;{" "}
+                  <span className="text-[#b45309] italic">Independence.</span>
+                </h1>
+
+                {/* Description */}
+                <p className="text-base sm:text-lg lg:text-xl text-slate-600 leading-relaxed max-w-3xl mb-8 font-medium">
+                  At Double Crown Healthcare, we provide person-centred care and housing support tailored around your unique life. Delivering skilled, compassionate care across Beith, Renfrewshire, North Ayrshire, and Greater Glasgow.
+                </p>
+
+                {/* Apple Liquid Glass Button System */}
+                <div className="flex flex-wrap items-center gap-3.5">
+                  <Link href="/free-assessment">
+                    <LiquidGlassButton size="lg" variant="primary">
+                      Free Care Assessment
+                      <ArrowRight className="h-5 w-5" />
+                    </LiquidGlassButton>
+                  </Link>
+                  <Link href="/contact">
+                    <LiquidGlassButton size="lg" variant="secondary" className="text-[#e61937] border-rose-100">
+                      <span>⚡</span> Rapid Care Cover
+                    </LiquidGlassButton>
+                  </Link>
+                  <Link href="/careers">
+                    <LiquidGlassButton size="lg" variant="secondary" className="text-[#b45309] border-amber-100">
+                      <span>👑</span> Join Our Team
+                    </LiquidGlassButton>
+                  </Link>
+                  <Link href="/services">
+                    <LiquidGlassButton size="lg" variant="subtle">
+                      Explore Services
+                    </LiquidGlassButton>
+                  </Link>
+                </div>
               </div>
-
-              {/* Heading */}
-              <h1 className="font-display text-[2.35rem] sm:text-5xl lg:text-[3.45rem] xl:text-6xl font-bold leading-[1.05] sm:leading-[1.08]">
-                Quality care and support{" "}
-                <span className="bg-gradient-to-r from-CareBusiness-300 via-care-400 to-gold-300 bg-clip-text text-transparent motion-safe:animate-gradient bg-[length:200%_auto]">
-                  delivered with dignity
-                </span>
-              </h1>
-
-              {/* Subtitle — Immediate LCP render */}
-              <p className="mt-5 sm:mt-6 text-base sm:text-xl text-navy-200 leading-relaxed max-w-xl">
-                At Care Business Group, we provide person-centred home care
-                tailored to individual needs, routines and preferences. Whether support
-                is needed for a few hours a week or as part of a wider care plan, we are
-                here to help people remain safe, comfortable and independent at home.
-              </p>
-
-              {/* Buttons — stagger 4 */}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ ...entrance, delay: entranceDelay(0.32) }}
-                className="mt-6 sm:mt-8 flex flex-col sm:flex-row gap-3 sm:gap-4"
-              >
-                <Link
-                  href="/free-assessment"
-                  className="btn-shimmer pressable-lift inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-CareBusiness-500 to-CareBusiness-600 px-8 py-4 font-semibold text-white hover:from-CareBusiness-400 hover:to-CareBusiness-500 shadow-xl shadow-CareBusiness-500/25 hover:shadow-2xl hover:shadow-CareBusiness-500/30"
-                >
-                  Book a Free Assessment
-                  <ArrowRight className="h-5 w-5" />
-                </Link>
-              </motion.div>
-
-              {/* Trust points — stagger 5 */}
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ ...entrance, delay: entranceDelay(0.4) }}
-                className="mt-6 sm:mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-navy-300"
-              >
-                {["No-obligation assessment", "Flexible support", "Responsive communication"].map((label, i) => (
-                  <motion.span
-                    key={label}
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ ...entrance, delay: entranceDelay(0.46 + i * 0.05) }}
-                    className="flex items-center gap-2"
-                  >
-                    <CircleCheck className="h-4 w-4 text-care-400" /> {label}
-                  </motion.span>
-                ))}
-              </motion.div>
             </div>
 
-            {/* Hero Image */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ ...entrance, duration: reduceMotion ? 0 : 0.55, delay: entranceDelay(0.22) }}
-              className="hidden lg:block relative w-full max-w-[500px] xl:max-w-[560px] 2xl:max-w-[620px]"
-            >
-              <div className="absolute inset-0 bg-gradient-to-br from-CareBusiness-400/20 to-gold-400/20 rounded-[3rem] blur-3xl scale-110" />
-              <div className="relative h-[520px] xl:h-[580px] 2xl:h-[640px] w-full rounded-[2rem] xl:rounded-[2.5rem] overflow-hidden border border-white/10 shadow-2xl">
-                <Image
-                  src="/images/services/live-in-care.jpg"
-                  alt="Compassionate Home Care Professional"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, (max-width: 1280px) 500px, 620px"
-                  className="object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent pointer-events-none" />
-              </div>
-            </motion.div>
-          </div>
-        </div>
+            {/* Right Column: Scottish Care Excellence Photo & Quick-Connect Card */}
+            <div className="lg:col-span-5">
+              <LiquidGlassCard
+                tint="blue"
+                interactive={true}
+                className="p-4 sm:p-5 rounded-3xl border border-white/90 shadow-[0_24px_60px_-15px_rgba(0,74,173,0.18)]"
+              >
+                <div className="relative h-[260px] sm:h-[310px] w-full rounded-2xl overflow-hidden border border-white/80 shadow-md">
+                  <Image
+                    src="/images/home-hero.jpg"
+                    alt="Double Crown Healthcare Scottish Caregiver with Client"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    className="object-cover"
+                    priority
+                    fetchPriority="high"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/20 to-transparent" />
+                  <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 text-white">
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 px-3 py-1 text-xs font-bold text-white mb-1.5">
+                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-300" />
+                        SSSC &amp; PVG Vetted Carers
+                      </span>
+                      <p className="font-display text-lg sm:text-xl font-bold leading-snug">
+                        Trusted Home Support Across Scotland
+                      </p>
+                    </div>
+                  </div>
+                </div>
 
-        {/* Bottom wave */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <svg viewBox="0 0 1440 60" fill="none" className="w-full h-auto">
-            <path d="M0 60L1440 60L1440 30C1440 30 1200 0 720 0C240 0 0 30 0 30L0 60Z" fill="white" />
-          </svg>
+                {/* Bottom Quick-Action & Regulatory Bar */}
+                <div className="mt-4 grid sm:grid-cols-2 gap-3">
+                  <div className="rounded-2xl bg-white/85 border border-slate-200/70 p-3.5 flex items-center gap-3 shadow-xs">
+                    <div className="h-10 w-10 rounded-xl bg-blue-50 text-[#004aad] flex items-center justify-center shrink-0">
+                      <Award className="h-5 w-5" />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-slate-900 truncate">Care Inspectorate</p>
+                      <p className="text-[11px] font-semibold text-slate-500 truncate">Grade 4 &ldquo;Good&rdquo; Standard</p>
+                    </div>
+                  </div>
+
+                  <a
+                    href={`tel:${SITE.phone.replace(/\s/g, "")}`}
+                    className="rounded-2xl bg-gradient-to-r from-[#004aad] to-blue-600 text-white p-3.5 flex items-center justify-between gap-3 shadow-md hover:shadow-lg transition-all"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <Phone className="h-4 w-4 shrink-0" />
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-semibold text-blue-100">Direct Care Line</p>
+                        <p className="text-xs sm:text-sm font-bold truncate">{SITE.phone}</p>
+                      </div>
+                    </div>
+                    <ArrowRight className="h-4 w-4 shrink-0" />
+                  </a>
+                </div>
+              </LiquidGlassCard>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* ══════════ TRUST BADGES ══════════ */}
+      {/* ══════════ 3D LIQUID GLASS STAT STRIP ══════════ */}
+      <section className="bg-gradient-to-b from-slate-50/70 to-white/90 border-b border-slate-200/60 py-8 relative">
+        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <LiquidGlassCard tint="blue" className="p-6 text-center">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#004aad] tracking-tight">99.4%</div>
+              <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600 mt-2">Client &amp; Family Satisfaction</div>
+            </LiquidGlassCard>
+            <LiquidGlassCard tint="pearl" className="p-6 text-center">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#e61937] tracking-tight">24 / 7</div>
+              <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600 mt-2">On-Call Rapid Response Support</div>
+            </LiquidGlassCard>
+            <LiquidGlassCard tint="gold" className="p-6 text-center">
+              <div className="text-3xl sm:text-4xl font-extrabold text-[#b45309] tracking-tight">Grade 4</div>
+              <div className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-600 mt-2">Care Inspectorate &quot;Good&quot; Rating</div>
+            </LiquidGlassCard>
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════ TRUST BADGES (3D CERAMIC TILES) ══════════ */}
       <section className="bg-white relative">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8 py-14">
           <ScrollRevealGroup className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-8" staggerDelay={0.12}>
-            {TRUST_BADGES.map((badge) => (
-              <ScrollRevealItem key={badge.label}>
-                <div className="pressable-lift text-center p-6 rounded-xl bg-CareBusiness-50 hover:shadow-sm">
-                  <p className="font-display text-lg font-bold text-CareBusiness-600">{badge.label}</p>
-                  <p className="mt-2 text-sm font-medium text-navy-500">{badge.desc}</p>
-                </div>
-              </ScrollRevealItem>
-            ))}
+            {TRUST_BADGES.map((badge, idx) => {
+              const accentColor = idx === 0 ? "text-[#004aad]" : idx === 1 ? "text-[#e61937]" : idx === 2 ? "text-[#b45309]" : "text-[#004aad]";
+              return (
+                <ScrollRevealItem key={badge.label}>
+                  <div className="pressable-lift text-center p-6 clay-card bg-white border border-slate-100 hover:shadow-lg">
+                    <p className={`font-display text-base sm:text-lg font-bold leading-snug ${accentColor}`}>{badge.label}</p>
+                    <p className="mt-2 text-xs sm:text-sm font-medium text-slate-500">{badge.desc}</p>
+                  </div>
+                </ScrollRevealItem>
+              );
+            })}
           </ScrollRevealGroup>
         </div>
-        <div className="h-px bg-gradient-to-r from-transparent via-CareBusiness-200 to-transparent" />
       </section>
 
-      {/* ══════════ SERVICES ══════════ */}
-      <section className="bg-gradient-to-b from-white via-CareBusiness-50/30 to-white py-20 sm:py-24">
+      {/* ══════════ CALL ACTION BANNER (LIQUID GLASS ELEVATED SLAB) ══════════ */}
+      <section className="bg-white py-6 relative">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-14">
-            <div className="inline-flex items-center gap-2 rounded-full bg-CareBusiness-100 px-4 py-1.5 text-sm font-semibold text-CareBusiness-700 mb-4">
-              <Sparkles className="h-4 w-4" />
-              What We Offer
+          <LiquidGlassCard tint="blue" className="p-8 sm:p-10 border border-white/80">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+              <div className="flex items-center gap-4 text-left">
+                <div className="h-14 w-14 rounded-2xl bg-gradient-to-br from-[#0056cc] to-[#004aad] text-white shadow-[0_8px_20px_rgba(0,74,173,0.35)] flex items-center justify-center shrink-0">
+                  <HeartHandshake className="h-7 w-7" />
+                </div>
+                <div>
+                  <div className="flex items-center gap-2 mb-1">
+                    <span className="h-2 w-2 rounded-full bg-[#004aad]" />
+                    <span className="h-2 w-2 rounded-full bg-[#e61937]" />
+                    <span className="h-2 w-2 rounded-full bg-[#f59e0b]" />
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#004aad]">Direct Coordinator Access</span>
+                  </div>
+                  <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 leading-snug">
+                    Arrange Reliable Care for Your Family Today
+                  </h2>
+                  <p className="text-sm font-medium text-slate-600 mt-1">
+                    Get in touch with our named care coordinators for a flexible, custom-tailored package across Ayrshire &amp; Renfrewshire.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-3 w-full md:w-auto justify-start md:justify-end flex-wrap">
+                <Link href="/free-assessment">
+                  <LiquidGlassButton size="lg" variant="primary">
+                    Free Care Assessment
+                    <ArrowRight className="h-5 w-5" />
+                  </LiquidGlassButton>
+                </Link>
+                <a href="tel:01413789667">
+                  <LiquidGlassButton size="lg" variant="secondary">
+                    📞 0141 378 9667
+                  </LiquidGlassButton>
+                </a>
+              </div>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-900">
-              Our <span className="bg-gradient-to-r from-CareBusiness-600 to-care-500 bg-clip-text text-transparent">Care Services</span>
+          </LiquidGlassCard>
+        </div>
+      </section>
+
+      {/* ══════════ OUR CARE SERVICES (3D CLAY TILES + 3D TABS) ══════════ */}
+      <section className="bg-gradient-to-b from-white via-slate-50/70 to-white py-20 sm:py-24">
+        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
+          <ScrollReveal className="text-center max-w-3xl mx-auto mb-10">
+            <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200 px-4 py-1.5 text-sm font-bold text-[#004aad] mb-4 shadow-sm">
+              <Sparkles className="h-4 w-4 text-[#f59e0b]" />
+              Core Pillars of Care
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">
+              Our <span className="text-[#004aad]">Care</span> <span className="text-[#e61937]">Services</span> with <span className="text-[#b45309] italic">Dignity</span>
             </h2>
-            <p className="mt-4 text-navy-600 text-lg leading-relaxed">
-              We offer a comprehensive range of home care services, each tailored
-              to meet the unique needs of every individual.
+            <p className="mt-4 text-slate-600 text-lg leading-relaxed">
+              Three core programs sculpted in Cupertino Ceramic White with authentic 3D clay physical depth and the official Double Crown vivid spectrum.
             </p>
           </ScrollReveal>
-          <ScrollRevealGroup className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.08}>
-            {SERVICES.map((service, i) => {
+
+          {/* 3D Segmented Filter Pill Tabs */}
+          <div className="flex justify-center mb-10">
+            <div className="inline-flex items-center gap-1.5 sm:gap-2 bg-slate-100/90 p-1.5 sm:p-2 rounded-full border border-black/5 shadow-[inset_2px_2px_5px_rgba(0,0,0,0.1),inset_-2px_-2px_5px_rgba(255,255,255,0.95)]">
+              <button
+                type="button"
+                onClick={() => setActivePillar("all")}
+                className={cn(
+                  "px-3.5 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer",
+                  activePillar === "all"
+                    ? "bg-slate-900 text-white shadow-[inset_1.5px_1.5px_3px_rgba(255,255,255,0.3),0_6px_18px_rgba(15,23,42,0.3)] -translate-y-[2px]"
+                    : "text-slate-700 hover:text-slate-900"
+                )}
+              >
+                All 3 Core Pillars
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePillar("domiciliary-care")}
+                className={cn(
+                  "px-3.5 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-1.5 cursor-pointer",
+                  activePillar === "domiciliary-care"
+                    ? "bg-[#004aad] text-white shadow-[inset_2px_2px_4px_rgba(255,255,255,0.4),0_8px_20px_-3px_rgba(0,74,173,0.38)] -translate-y-[2px]"
+                    : "text-[#004aad] hover:bg-white/60"
+                )}
+              >
+                <span className="h-2 w-2 rounded-full bg-[#004aad] shadow-[0_0_6px_#004aad]" />
+                Domiciliary (Blue)
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePillar("live-in-care")}
+                className={cn(
+                  "px-3.5 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-1.5 cursor-pointer",
+                  activePillar === "live-in-care"
+                    ? "bg-[#e61937] text-white shadow-[inset_2px_2px_4px_rgba(255,255,255,0.4),0_8px_20px_-3px_rgba(230,25,55,0.38)] -translate-y-[2px]"
+                    : "text-[#e61937] hover:bg-white/60"
+                )}
+              >
+                <span className="h-2 w-2 rounded-full bg-[#e61937] shadow-[0_0_6px_#e61937]" />
+                Live-In (Red)
+              </button>
+              <button
+                type="button"
+                onClick={() => setActivePillar("supported-living")}
+                className={cn(
+                  "px-3.5 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 flex items-center gap-1.5 cursor-pointer",
+                  activePillar === "supported-living"
+                    ? "bg-[#d97706] text-white shadow-[inset_2px_2px_4px_rgba(255,255,255,0.5),0_8px_20px_-3px_rgba(245,158,11,0.4)] -translate-y-[2px]"
+                    : "text-[#b45309] hover:bg-white/60"
+                )}
+              >
+                <span className="h-2 w-2 rounded-full bg-[#f59e0b] shadow-[0_0_6px_#f59e0b]" />
+                Supported Living (Gold)
+              </button>
+            </div>
+          </div>
+
+          <ScrollRevealGroup className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8" staggerDelay={0.08} threshold={0}>
+            {SERVICES.filter((service) =>
+              ["domiciliary-care", "live-in-care", "supported-living"].includes(service.slug)
+            ).map((service) => {
               const Icon = SERVICE_ICONS[service.icon] || Heart;
-              const colors = SERVICE_COLORS[i % SERVICE_COLORS.length];
+              const meta = SERVICE_PILLARS_META[service.slug] || SERVICE_PILLARS_META["domiciliary-care"];
+              const isDimmed = activePillar !== "all" && activePillar !== service.slug;
+              const isSelected = activePillar === service.slug;
+
               return (
                 <ScrollRevealItem key={service.slug}>
                   <Link
                     href={`/services/${service.slug}`}
-                    className={`group pressable-lift gradient-border-card flex h-full flex-col bg-white rounded-2xl p-7 shadow-sm border border-CareBusiness-100/80 hover:shadow-xl ${colors.shadow} ${colors.border}`}
+                    className={cn(
+                      "group pressable-lift flex h-full flex-col p-8 sm:p-9 bg-white rounded-3xl relative overflow-hidden border border-slate-100 transition-all duration-300",
+                      "shadow-[inset_3.5px_3.5px_7px_rgba(255,255,255,1),0_16px_36px_-10px_rgba(0,0,0,0.06),0_2px_8px_rgba(0,0,0,0.02)]",
+                      meta.hoverShadow,
+                      meta.hoverBorder,
+                      isDimmed && "opacity-40 scale-[0.98]",
+                      isSelected && "ring-2 ring-offset-2 ring-slate-900 shadow-2xl -translate-y-2 scale-[1.02]"
+                    )}
                   >
-                    <div className={`h-12 w-12 rounded-xl ${colors.bg} ${colors.text} flex items-center justify-center ${colors.hover} group-hover:text-white transition-[transform,box-shadow,background-color,color] duration-200 ease-out group-hover:shadow-lg group-hover:scale-[1.06]`}>
-                      <Icon className="h-6 w-6" />
+                    {/* 3D Top Accent Lip */}
+                    <div className={cn("absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r", meta.lipGradient)} />
+
+                    {/* 3D Clay Icon Pod */}
+                    <div className={cn("h-14 w-14 rounded-2xl flex items-center justify-center text-white border border-white/50 mb-6 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-1", meta.podBg)}>
+                      <Icon className="h-7 w-7" />
                     </div>
-                    <h3 className="mt-5 font-display text-xl font-bold text-navy-900 group-hover:text-CareBusiness-600 transition-colors">
+
+                    <div className="flex items-center gap-2 mb-2">
+                      <span className={cn("inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold border", meta.badgeBg, meta.badgeColor)}>
+                        {meta.badgeText}
+                      </span>
+                    </div>
+
+                    <h3 className={cn("font-display text-2xl font-bold transition-colors", meta.titleColor)}>
                       {service.title}
                     </h3>
-                    <p className="mt-2 text-sm text-navy-500 leading-relaxed">
+                    <p className="mt-3 text-sm text-slate-600 leading-relaxed flex-grow">
                       {service.shortDesc}
                     </p>
-                    <span className="mt-auto pt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-CareBusiness-600 transition-[gap] duration-200 ease-out group-hover:gap-3">
-                      Learn more <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                    </span>
+
+                    <div className="mt-7 pt-4 border-t border-slate-100/80">
+                      <span className={cn(
+                        "inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold border transition-all duration-200",
+                        meta.btnBorder,
+                        meta.btnBg,
+                        meta.btnText
+                      )}>
+                        Explore Service <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+                      </span>
+                    </div>
                   </Link>
                 </ScrollRevealItem>
               );
             })}
           </ScrollRevealGroup>
+
           <ScrollReveal delay={0.3} className="text-center mt-12">
             <Link
               href="/services"
-              className="pressable-lift inline-flex items-center gap-2 rounded-xl border-2 border-CareBusiness-600 px-7 py-3.5 font-semibold text-CareBusiness-700 hover:bg-CareBusiness-600 hover:text-white hover:shadow-lg hover:shadow-CareBusiness-500/20"
+              className="pressable-lift clay-btn inline-flex items-center gap-2 px-8 py-4 font-bold text-slate-800 hover:text-[#004aad] border border-slate-200 shadow-sm"
             >
               View All Services <ArrowRight className="h-5 w-5" />
             </Link>
@@ -248,78 +467,90 @@ export function HomePageClient({ testimonials }: { testimonials: Testimonial[] }
         </div>
       </section>
 
-      {/* ══════════ WHY CHOOSE US ══════════ */}
-      <section className="bg-gradient-to-b from-white to-gold-300/5 py-20 sm:py-24">
+      {/* ══════════ PHILOSOPHY / RESPECT SECTION ══════════ */}
+      <section className="bg-gradient-to-b from-white to-amber-50/20 py-20 sm:py-24">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
             <ScrollReveal direction="left">
-              <div className="inline-flex items-center gap-2 rounded-full bg-CareBusiness-100 px-4 py-1.5 text-sm font-semibold text-CareBusiness-700 mb-4">
-                <Award className="h-4 w-4" />
-                Why Choose Us
+              <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200 px-4 py-1.5 text-sm font-bold text-[#004aad] mb-4 shadow-sm">
+                <Award className="h-4 w-4 text-[#f59e0b]" />
+                Our Philosophy
               </div>
-              <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-900">
-                Why Families Trust{" "}
-                <span className="bg-gradient-to-r from-CareBusiness-600 to-care-500 bg-clip-text text-transparent">Care Business</span>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold text-slate-900 leading-tight">
+                A Philosophy Built on{" "}
+                <span className="bg-gradient-to-r from-[#004aad] via-[#e61937] to-[#d97706] bg-clip-text text-transparent">Respect &amp; Standards</span>
               </h2>
-              <p className="mt-4 text-navy-600 text-lg leading-relaxed">
-                We focus on the things that matter most to individuals and families: respectful care,
-                dependable communication, consistency of support and attention to personal preferences.
-              </p>
-              <Link
-                href="/why-us"
-                className="mt-8 inline-flex items-center gap-2 text-CareBusiness-600 font-semibold hover:gap-3 transition-all group"
-              >
-                Learn more about us <ArrowRight className="h-5 w-5 group-hover:translate-x-1 transition-transform" />
-              </Link>
+              <LiquidGlassCard tint="pearl" className="p-8 border border-white/80 shadow-lg mt-6">
+                <p className="text-slate-700 text-lg leading-relaxed">
+                  We believe that home care should be defined by high standards, reliable coordinators, and a genuine commitment to quality. Our services are tailored to align with Care Inspectorate Scotland regulations and SSSC codes of practice, ensuring your family receives safe, compassionate care.
+                </p>
+              </LiquidGlassCard>
             </ScrollReveal>
-            <ScrollRevealGroup className="grid sm:grid-cols-2 gap-5" staggerDelay={0.1}>
-              {WHY_POINTS.map((point) => (
-                <ScrollRevealItem key={point.title}>
-                  <TiltCard className="group">
-                    <div className="rounded-2xl bg-white p-6 shadow-sm border border-navy-100 hover:shadow-lg hover:border-CareBusiness-200 transition-all duration-300 glow-hover">
-                      <div className={`h-11 w-11 rounded-xl bg-gradient-to-br ${point.gradient} flex items-center justify-center text-white shadow-md group-hover:scale-[1.06] transition-transform duration-200 ease-out`}>
-                        <point.icon className="h-5 w-5" />
-                      </div>
-                      <h3 className="mt-4 font-display text-base font-bold text-navy-900">
-                        {point.title}
-                      </h3>
-                      <p className="mt-2 text-sm text-navy-500 leading-relaxed">{point.desc}</p>
-                    </div>
-                  </TiltCard>
-                </ScrollRevealItem>
-              ))}
+            
+            <ScrollRevealGroup className="flex flex-col gap-6" staggerDelay={0.1}>
+              <ScrollRevealItem>
+                <LiquidGlassCard tint="blue" className="p-6 sm:p-8 border border-white/80 shadow-md">
+                  <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-[#0056cc] to-[#004aad] flex items-center justify-center text-white shadow-[0_8px_18px_rgba(0,74,173,0.3)] mb-4">
+                    <Heart className="h-6 w-6" />
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-slate-900">
+                    Tailored Home Care
+                  </h3>
+                  <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+                    Daily personal care, grooming assistance, and meal preparation structured around your schedule. We build a personalized care routine that supports choice and independence.
+                  </p>
+                </LiquidGlassCard>
+              </ScrollRevealItem>
+
+              <ScrollRevealItem>
+                <LiquidGlassCard tint="gold" className="p-6 sm:p-8 border border-white/80 shadow-md">
+                  <div className="h-12 w-12 rounded-2xl bg-gradient-to-br from-[#f59e0b] to-[#d97706] flex items-center justify-center text-white shadow-[0_8px_18px_rgba(245,158,11,0.35)] mb-4">
+                    <Shield className="h-6 w-6" />
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-slate-900">
+                    SSSC Regulated Staff
+                  </h3>
+                  <p className="mt-3 text-sm text-slate-600 leading-relaxed">
+                    Carers are matched for personality, fully PVG-checked, and committed to protecting client dignity. We invest in ongoing training to ensure safety and clinical peace of mind.
+                  </p>
+                </LiquidGlassCard>
+              </ScrollRevealItem>
             </ScrollRevealGroup>
           </div>
         </div>
       </section>
 
-      {/* ══════════ TESTIMONIALS ══════════ */}
-      <section className="relative bg-gradient-to-br from-navy-950 via-CareBusiness-950 to-navy-950 text-white py-20 sm:py-24 overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-CareBusiness-500/50 to-transparent" />
-        <div className="absolute inset-0 opacity-[0.03] dot-grid" aria-hidden="true" />
-        {/* Floating accent blobs */}
-        <div className="absolute top-20 left-10 w-72 h-72 bg-CareBusiness-500/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-care-500/5 rounded-full blur-3xl" />
+      {/* ══════════ TESTIMONIALS (CUPERTINO CERAMIC + 3D CLAY VIVID SPECTRUM) ══════════ */}
+      <section className="relative bg-gradient-to-b from-slate-50/50 via-white to-slate-50/70 text-slate-900 py-20 sm:py-24 overflow-hidden border-y border-slate-200/60">
+        <div className="absolute inset-0 opacity-[0.02] dot-grid dot-grid-lg" aria-hidden="true" />
+        {/* Subtle Apple-style multi-color radial ambient glows */}
+        <div className="absolute -top-16 left-1/4 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/3 right-10 w-96 h-96 bg-rose-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -bottom-16 left-10 w-80 h-80 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="relative mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center mb-14">
-            <h2 className="font-display text-3xl sm:text-4xl font-bold">
-              What you can expect{" "}
-              <span className="bg-gradient-to-r from-gold-300 to-gold-400 bg-clip-text text-transparent">from us</span>
+          <ScrollReveal className="text-center mb-14 max-w-3xl mx-auto">
+            {/* 3D Pill Badge */}
+            <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200 px-4 py-1.5 text-sm font-bold text-[#004aad] mb-4 shadow-sm">
+              <Sparkles className="h-4 w-4 text-[#f59e0b]" />
+              Verified Family Experiences
+            </div>
+
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 leading-tight">
+              What you can expect <span className="text-[#004aad]">from</span> <span className="text-[#e61937]">our</span> <span className="text-[#b45309] italic">care</span>
             </h2>
-            <p className="mt-4 text-navy-300 text-lg max-w-xl mx-auto">
-              We know that inviting a care provider into your home requires trust. As client and family
-              feedback is received and approved for publication, selected testimonials will appear here.
+            <p className="mt-4 text-slate-600 text-lg leading-relaxed">
+              We know that inviting a care provider into your home requires trust. Here is how our person-centred care brings real peace of mind to Scottish families.
             </p>
           </ScrollReveal>
 
           {testimonials.length > 0 ? (
-            <TestimonialCarousel testimonials={testimonials} />
+            <InfiniteMovingCards items={testimonials} direction="left" speed="normal" />
           ) : (
             <ScrollReveal>
-              <div className="relative rounded-3xl border border-CareBusiness-500/20 bg-navy-900/60 backdrop-blur-sm overflow-hidden py-16 px-8 text-center">
+              <div className="relative rounded-3xl border border-slate-100 bg-slate-50/50 py-16 px-8 text-center shadow-inner">
                 {/* Animated gradient ring */}
-                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-CareBusiness-500/10 via-gold-400/5 to-care-500/10 motion-safe:animate-pulse-soft" />
+                <div className="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#004aad]/5 via-[#f59e0b]/5 to-[#e61937]/5 motion-safe:animate-pulse-soft" />
                 <div className="relative">
                   {/* Stars decoration */}
                   <div className="flex justify-center gap-2 mb-6">
@@ -336,7 +567,7 @@ export function HomePageClient({ testimonials }: { testimonials: Testimonial[] }
                           ease: "easeInOut",
                         }}
                       >
-                        <Sparkles className="h-7 w-7 text-gold-400" />
+                        <Sparkles className="h-7 w-7 text-[#f59e0b]" />
                       </motion.div>
                     ))}
                   </div>
@@ -345,24 +576,24 @@ export function HomePageClient({ testimonials }: { testimonials: Testimonial[] }
                     animate={{ opacity: 1, y: 0 }}
                     transition={entrance}
                   >
-                    <span className="inline-flex items-center gap-2 rounded-full bg-gold-400/15 border border-gold-400/30 px-5 py-2 text-sm font-bold text-gold-300 mb-5 tracking-widest uppercase">
-                      <Sparkles className="h-4 w-4" /> Coming Soon
+                    <span className="inline-flex items-center gap-2 rounded-full bg-amber-50 border border-amber-200 px-5 py-2 text-sm font-bold text-[#b45309] mb-5 tracking-widest uppercase shadow-sm">
+                      <Sparkles className="h-4 w-4 text-[#f59e0b]" /> Coming Soon
                     </span>
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mt-2">
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 mt-2">
                       Family Reviews On Their Way
                     </h3>
-                    <p className="mt-4 text-navy-300 text-lg max-w-xl mx-auto leading-relaxed">
+                    <p className="mt-4 text-slate-600 text-lg max-w-2xl mx-auto leading-relaxed">
                       We&apos;re just getting started. As our families share their experiences, their
                       reviews will appear right here. Be the first to leave yours!
                     </p>
                     <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
-                      <a
+                      <Link
                         href="/reviews"
-                        className="btn-shimmer pressable-lift inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-gold-400 to-sunset-500 px-7 py-3.5 font-semibold text-navy-950 hover:from-gold-300 hover:to-sunset-400 shadow-lg shadow-gold-400/20"
+                        className="clay-btn-yellow pressable-lift inline-flex items-center justify-center gap-2 px-8 py-3.5 font-bold text-white shadow-lg"
                       >
                         <Sparkles className="h-5 w-5" />
                         Leave a Review
-                      </a>
+                      </Link>
                     </div>
                   </motion.div>
                 </div>
@@ -372,50 +603,44 @@ export function HomePageClient({ testimonials }: { testimonials: Testimonial[] }
         </div>
       </section>
 
-      {/* ══════════ HOW IT WORKS ══════════ */}
-      <section className="bg-gradient-to-b from-white via-care-50/10 to-CareBusiness-50/30 py-20 sm:py-24">
-        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <ScrollReveal className="text-center max-w-2xl mx-auto mb-14">
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-900">
-              How to get <span className="bg-gradient-to-r from-care-500 to-CareBusiness-600 bg-clip-text text-transparent">started</span>
+      {/* ══════════ PROSPECTIVE CANDIDATES CTA ══════════ */}
+      <section className="relative bg-gradient-to-b from-white via-slate-50/70 to-slate-50 text-slate-900 py-20 sm:py-24 overflow-hidden border-t border-slate-200/60">
+        <div className="absolute inset-0 opacity-[0.02] dot-grid dot-grid-lg" aria-hidden="true" />
+        {/* Apple-style ambient glow */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[350px] bg-gradient-to-r from-blue-500/10 via-rose-500/8 to-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative mx-auto max-w-site px-4 sm:px-6 lg:px-8 text-center">
+          <ScrollReveal>
+            <div className="inline-flex items-center gap-2.5 rounded-full bg-blue-50 border border-blue-200 px-4 py-1.5 text-sm font-bold text-[#004aad] mb-6 shadow-sm">
+              <span className="h-2 w-2 rounded-full bg-[#004aad]" />
+              <span className="h-2 w-2 rounded-full bg-[#e61937]" />
+              <span className="h-2 w-2 rounded-full bg-[#f59e0b]" />
+              <span>Prospective Candidates</span>
+            </div>
+            <h2 className="font-display text-3xl sm:text-5xl font-bold text-slate-900 max-w-3xl mx-auto leading-tight">
+              Explore a <span className="text-[#004aad]">Rewarding</span> <span className="text-[#e61937]">Career</span> in <span className="text-[#b45309] italic">Healthcare</span>
             </h2>
-            <p className="mt-4 text-navy-600 text-lg">
-              From your first contact to support beginning, we make the process clear and manageable.
+            <p className="mt-6 text-slate-600 text-lg sm:text-xl max-w-3xl mx-auto leading-relaxed">
+              Join our dedicated care support teams and make a real difference in your local community. We offer comprehensive training and supportive career growth.
             </p>
-          </ScrollReveal>
-          <div className="grid md:grid-cols-3 gap-8 relative">
-            {/* Animated connecting line */}
-            <ScrollReveal direction="none" className="hidden md:block absolute top-[60px] left-[16.6%] right-[16.6%]">
-              <div className="h-0.5 bg-gradient-to-r from-CareBusiness-300 via-gold-300 to-care-300" />
-            </ScrollReveal>
-            {[
-              { step: "1", title: "Get in Touch", desc: "Contact us by phone, email or through our website to tell us a little about the support you need.", gradient: "from-CareBusiness-500 to-CareBusiness-600", shadow: "shadow-CareBusiness-500/20" },
-              { step: "2", title: "Free Assessment", desc: "We arrange a free, no-obligation care assessment to understand the individual's needs, routines and preferences.", gradient: "from-sunset-500 to-gold-500", shadow: "shadow-sunset-500/20" },
-              { step: "3", title: "Care Begins", desc: "We prepare a care plan and, once everything is agreed, support begins with regular review to ensure it remains right for the individual.", gradient: "from-care-500 to-care-600", shadow: "shadow-care-500/20" },
-            ].map((item, i) => (
-              <ScrollReveal key={item.step} delay={i * 0.15}>
-                <div className="relative text-center group">
-                  <div className={`relative z-10 mx-auto h-[120px] w-[120px] rounded-2xl bg-gradient-to-br ${item.gradient} text-white flex flex-col items-center justify-center shadow-xl ${item.shadow} transition-transform duration-200 ease-out group-hover:scale-[1.03]`}>
-                    <span className="text-white/50 text-sm font-semibold">Step</span>
-                    <span className="font-display text-4xl font-bold -mt-1">{item.step}</span>
-                  </div>
-                  <h3 className="mt-6 font-display text-xl font-bold text-navy-900">{item.title}</h3>
-                  <p className="mt-2 text-navy-600 leading-relaxed max-w-xs mx-auto">{item.desc}</p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-          <ScrollReveal delay={0.4} className="text-center mt-14">
-            <Link
-              href="/free-assessment"
-              className="btn-shimmer pressable-lift inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-CareBusiness-500 to-CareBusiness-600 px-8 py-4 font-semibold text-white hover:from-CareBusiness-600 hover:to-CareBusiness-700 shadow-lg shadow-CareBusiness-500/20 hover:shadow-xl"
-            >
-              Arrange a Free Assessment <ArrowRight className="h-5 w-5" />
-            </Link>
+            <div className="mt-10 flex items-center justify-center gap-4 flex-wrap">
+              <Link
+                href="/careers"
+                className="clay-btn-blue pressable-lift inline-flex items-center justify-center gap-2 px-8 py-4 font-bold text-white shadow-xl hover:shadow-2xl"
+              >
+                Join Our Team
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+              <Link
+                href="/careers"
+                className="clay-btn pressable-lift inline-flex items-center justify-center gap-2 px-7 py-4 font-bold text-slate-800 border border-slate-200 shadow-sm"
+              >
+                Browse Open Roles
+              </Link>
+            </div>
           </ScrollReveal>
         </div>
       </section>
     </>
   );
 }
-

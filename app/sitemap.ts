@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { prisma } from "@/lib/prisma";
 import { SERVICES } from "@/lib/constants";
 
-const BASE_URL = "https://www.carebusiness.com";
+const BASE_URL = "https://dccare.uk";
 
 // Always generate a fresh sitemap at request time
 export const dynamic = "force-dynamic";

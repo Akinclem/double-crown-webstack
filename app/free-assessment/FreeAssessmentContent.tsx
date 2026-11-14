@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { Phone, CheckCircle, Send, Loader2, ArrowRight, ClipboardList, Video, Home, Calendar, Clock, MapPin } from "lucide-react";
@@ -118,7 +119,7 @@ export default function FreeAssessmentContent() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="mt-4 text-lg text-navy-200 max-w-2xl mx-auto"
+            className="mt-4 text-lg text-slate-600 font-medium max-w-2xl mx-auto leading-relaxed"
           >
             Choose between an In-Person Home Visit or an Instant Microsoft Teams Consultation. We listen, explain your options, and help you find the right level of support.
           </motion.p>
@@ -188,12 +189,43 @@ export default function FreeAssessmentContent() {
               </div>
             </ScrollReveal>
           </div>
+
+          {/* Consultation Experience Card */}
+          <div className="mt-14 rounded-3xl bg-slate-50 border border-slate-200/80 p-6 sm:p-8 overflow-hidden">
+            <div className="grid md:grid-cols-12 gap-8 items-center">
+              <div className="md:col-span-6 relative h-[240px] sm:h-[280px] rounded-2xl overflow-hidden border border-slate-200/70 shadow-sm">
+                <Image
+                  src="/images/free-assessment.jpg"
+                  alt="Double Crown Healthcare care consultation with family"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 450px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="md:col-span-6 space-y-3 text-left">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 border border-blue-200 px-3 py-1 text-xs font-bold text-[#004aad]">
+                  No Pressure &middot; Honest Advice
+                </span>
+                <h3 className="font-display text-2xl font-bold text-navy-950">
+                  Comfortable, In-Home or Video Discussions
+                </h3>
+                <p className="text-slate-600 text-sm leading-relaxed">
+                  We sit down together with you and your loved ones to understand daily routines, favorite activities, and personal care preferences. We never rush, and there is zero obligation to proceed.
+                </p>
+                <div className="pt-1 flex flex-wrap gap-2 text-xs font-semibold text-slate-700">
+                  <span className="bg-white border border-slate-200 px-3 py-1 rounded-lg">☕ At Your Kitchen Table</span>
+                  <span className="bg-white border border-slate-200 px-3 py-1 rounded-lg">💻 Over Teams Video</span>
+                  <span className="bg-white border border-slate-200 px-3 py-1 rounded-lg">📝 Clear Plan Provided</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Form Section */}
       <section id="assessment-form" className="bg-gradient-to-b from-CareBusiness-50/50 to-white py-16 sm:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
           <ScrollReveal className="text-center mb-10">
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-900">
               Request your{" "}
@@ -452,7 +484,7 @@ export default function FreeAssessmentContent() {
                 </div>
 
                 <p className="text-xs text-navy-400 leading-relaxed">
-                  By submitting this form, you agree to be contacted by Care Business Group regarding your
+                  By submitting this form, you agree to be contacted by Double Crown Healthcare regarding your
                   care assessment. Your information is managed in accordance with our{" "}
                   <Link href="/privacy" className="underline hover:text-CareBusiness-600">Privacy Policy</Link>.
                 </p>
@@ -479,7 +511,7 @@ export default function FreeAssessmentContent() {
 
       {/* Final CTA */}
       <section className="bg-white py-12 border-t border-CareBusiness-100">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 text-center">
+        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8 text-center">
           <ScrollReveal>
             <h2 className="font-display text-2xl font-bold text-navy-900">Prefer to speak to someone now?</h2>
             <p className="mt-3 text-navy-600">Call our team directly and we will be happy to talk through your care needs.</p>

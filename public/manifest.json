@@ -1,13 +1,13 @@
 {
-  "name": "Care Business Group",
-  "short_name": "CareBusiness Care",
-  "description": "Person-centred home care delivered with dignity, respect and dependable support across Scotland.",
+  "name": "Double Crown Healthcare Limited",
+  "short_name": "Double Crown Care",
+  "description": "Premier person-centred home care, companionship, and live-in support across Renfrewshire and Scotland.",
   "start_url": "/",
   "id": "/",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#ffffff",
-  "theme_color": "#0056b3",
+  "theme_color": "#004aad",
   "icons": [
     {
       "src": "/care_logo.png",

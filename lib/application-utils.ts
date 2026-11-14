@@ -6,7 +6,7 @@ export function formatApplicationSummary(app: JobApplication, references: Refere
 
     let output = "";
     output += `${divider}\n`;
-    output += `Care Business Group - FULL APPLICATION RECORD\n`;
+    output += `Double Crown Healthcare - FULL APPLICATION RECORD\n`;
     output += `${divider}\n\n`;
 
     output += `PERSONAL DETAILS\n`;

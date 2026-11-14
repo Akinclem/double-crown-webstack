@@ -161,7 +161,7 @@ export async function POST(req: NextRequest) {
         });
 
         // 2. Enqueue Manager Notification Email
-        const notifyEmail = process.env.NOTIFY_EMAIL || SITE.email || "info@carebusiness.com";
+        const notifyEmail = process.env.NOTIFY_EMAIL || SITE.email || "contact@dccare.uk";
         const managerTpl = generateFreeAssessmentManagerTemplate(
             `${firstName} ${lastName}`,
             email,

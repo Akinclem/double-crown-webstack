@@ -43,11 +43,18 @@ const FALLBACK_JOB_LISTINGS: PublicJobListing[] = [
     },
 ];
 
+let cachedJobListings: { data: PublicJobListing[]; expiresAt: number } | null = null;
+
 export async function getPublicJobListings(options?: {
     timeoutMs?: number;
     fetcher?: () => Promise<unknown[]>;
 }): Promise<PublicJobListing[]> {
-    const timeoutMs = options?.timeoutMs ?? 2000;
+    const useCache = !options?.fetcher && !options?.timeoutMs;
+    if (useCache && cachedJobListings && Date.now() < cachedJobListings.expiresAt) {
+        return cachedJobListings.data;
+    }
+
+    const timeoutMs = options?.timeoutMs ?? 1200;
 
     const fetcher = options?.fetcher ?? (async () => {
         const dbJobs = await prisma.jobListing.findMany({
@@ -69,11 +76,18 @@ export async function getPublicJobListings(options?: {
         ]);
 
         if (Array.isArray(result) && result.length > 0) {
-            return result as PublicJobListing[];
+            const listings = result as PublicJobListing[];
+            if (useCache) {
+                cachedJobListings = { data: listings, expiresAt: Date.now() + 60_000 };
+            }
+            return listings;
         }
     } catch (error) {
         console.warn("[careers] using fallback job listings because lookup timed out or failed", error);
     }
 
+    if (useCache) {
+        cachedJobListings = { data: FALLBACK_JOB_LISTINGS, expiresAt: Date.now() + 30_000 };
+    }
     return FALLBACK_JOB_LISTINGS;
 }

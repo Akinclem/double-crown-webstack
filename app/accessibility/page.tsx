@@ -4,7 +4,7 @@ import { SITE } from "@/lib/constants";
 export const metadata: Metadata = {
     title: "Accessibility Statement",
     description:
-        "Care Business Group's commitment to making our website accessible to all users, including those with disabilities. WCAG 2.1 AA compliance.",
+        "Double Crown Healthcare's commitment to making our website accessible to all users, including those with disabilities. WCAG 2.1 AA compliance.",
     alternates: {
         canonical: "/accessibility",
     },
@@ -14,16 +14,16 @@ export default function AccessibilityPage() {
     return (
         <>
             <section className="page-header">
-                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-                    <h1 className="font-display text-4xl sm:text-5xl font-bold">Accessibility Statement</h1>
-                    <p className="mt-4 text-lg text-navy-200">
+                <div className="relative mx-auto max-w-site px-4 sm:px-6 lg:px-8 text-center">
+                    <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-navy-950 tracking-tight">Accessibility Statement</h1>
+                    <p className="mt-4 text-lg text-slate-600 font-medium">
                         Our commitment to making our website accessible to everyone.
                     </p>
                 </div>
             </section>
 
             <section className="bg-white py-16 sm:py-20">
-                <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 prose prose-navy max-w-none">
+                <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8 prose prose-navy max-w-none">
                     <p className="text-sm text-navy-500">Last updated: January 2025</p>
 
                     <h2 className="font-display text-2xl font-bold text-navy-900 mt-10">Our Commitment</h2>

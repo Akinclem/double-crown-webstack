@@ -1,68 +1,69 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, Mail, MapPin, Facebook, Linkedin, Instagram, ArrowRight } from "lucide-react";
+import { Phone, Mail, MapPin, Facebook, Linkedin, Instagram, ArrowRight, LayoutDashboard } from "lucide-react";
 import { SITE, NAV_LINKS, SERVICES } from "@/lib/constants";
 
 export function SiteFooter() {
   return (
     <footer className="bg-navy-950 text-white">
-      {/* CTA banner */}
-      <div className="relative bg-gradient-to-r from-CareBusiness-600 via-care-500 to-gold-400 overflow-hidden motion-safe:animate-gradient">
-        {/* Wave top edge */}
-        <div className="absolute top-0 left-0 right-0 rotate-180">
-          <svg viewBox="0 0 1440 40" fill="none" className="w-full h-auto">
-            <path d="M0 40L1440 40L1440 20C1440 20 1200 0 720 0C240 0 0 20 0 20L0 40Z" fill="rgb(14, 17, 51)" />
-          </svg>
-        </div>
-        <div className="absolute inset-0 opacity-10 dot-grid dot-grid-md" aria-hidden="true" />
-        <div className="relative mx-auto max-w-site px-4 sm:px-6 lg:px-8 py-16 pt-20 text-center">
-          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-white">
-            Ready to Arrange Care?
+      {/* CTA banner — Cupertino Ceramic & 3D Clay */}
+      <div className="relative bg-gradient-to-b from-slate-50 via-white to-slate-100/80 text-slate-900 overflow-hidden border-t border-slate-200/80">
+        <div className="absolute inset-0 opacity-[0.02] dot-grid dot-grid-lg" aria-hidden="true" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[250px] bg-gradient-to-r from-blue-500/10 via-rose-500/8 to-amber-500/10 rounded-full blur-3xl pointer-events-none" />
+
+        <div className="relative mx-auto max-w-site px-4 sm:px-6 lg:px-8 py-16 text-center">
+          <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200 px-4 py-1.5 text-xs sm:text-sm font-bold text-[#004aad] mb-4 shadow-sm">
+            <span className="h-2 w-2 rounded-full bg-[#004aad]" />
+            <span className="h-2 w-2 rounded-full bg-[#e61937]" />
+            <span className="h-2 w-2 rounded-full bg-[#f59e0b]" />
+            <span>Direct Coordinator Assessment</span>
+          </div>
+          <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900">
+            Ready to <span className="text-[#004aad]">Arrange</span> <span className="text-[#e61937]">Care</span> <span className="text-[#b45309] italic">Today?</span>
           </h2>
-          <p className="mt-3 text-white/80 max-w-xl mx-auto text-lg">
-            Speak with our friendly team today for a free, no-obligation care assessment.
+          <p className="mt-3 text-slate-600 max-w-xl mx-auto text-base sm:text-lg font-medium">
+            Speak with our friendly Scottish coordinators today for a free, no-obligation care assessment.
           </p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+          <div className="mt-8 flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link
               href="/free-assessment"
-              className="btn-shimmer pressable-lift inline-flex items-center justify-center gap-2 rounded-xl bg-white px-7 py-3.5 font-semibold text-CareBusiness-700 hover:bg-CareBusiness-50 shadow-lg hover:shadow-xl"
+              className="clay-btn-blue pressable-lift inline-flex items-center justify-center gap-2 px-8 py-3.5 font-bold text-white shadow-xl hover:shadow-2xl w-full sm:w-auto"
             >
               Book a Free Assessment
               <ArrowRight className="h-5 w-5" />
             </Link>
             <a
               href={`tel:${SITE.phone.replace(/\s/g, "")}`}
-              className="pressable-lift inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/30 px-7 py-3.5 font-semibold text-white hover:bg-white/10 hover:border-white/50 backdrop-blur-sm"
+              className="clay-btn pressable-lift inline-flex items-center justify-center gap-2 px-7 py-3.5 font-bold text-slate-800 border border-slate-200 shadow-sm w-full sm:w-auto"
             >
-              <Phone className="h-5 w-5" />
-              {SITE.phone}
+              <Phone className="h-4 w-4 text-[#004aad]" />
+              {SITE.phoneDisplay.split(" / ")[0]}
             </a>
           </div>
         </div>
       </div>
 
+      {/* Double Crown Rainbow Accent Bar */}
+      <div className="rainbow-bar h-[3px]" />
+
       {/* Main footer */}
       <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8 py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* About */}
+          {/* About — Transparent high-contrast logo on dark footer */}
           <div>
-            <div className="flex items-center gap-3 mb-5">
+            <Link href="/" className="inline-flex items-center mb-5 group">
               <Image
-                src="/care_logo.png"
-                alt="Care Business Group"
-                width={88}
-                height={88}
-                sizes="88px"
-                className="h-20 w-auto"
+                src="/care_logo_dark.png"
+                alt="Double Crown Healthcare Limited"
+                width={250}
+                height={108}
+                sizes="200px"
+                className="h-12 sm:h-14 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03]"
               />
-              <div>
-                <span className="font-display text-lg font-bold block leading-tight">Care Business</span>
-                <span className="text-[10px] text-CareBusiness-400 font-semibold tracking-[0.2em] uppercase">Care Group</span>
-              </div>
-            </div>
+            </Link>
             <p className="text-navy-300 text-sm leading-relaxed">
-              Person-centred home care delivered with dignity, respect and dependable support.
-              Serving Glasgow and surrounding areas.
+              Compassionate, person-centred home care and housing support delivered with dignity, respect, and dependable support.
+              Serving Beith, Renfrewshire, North Ayrshire, and Glasgow.
             </p>
             <div className="mt-5 flex gap-3">
               {[
@@ -97,6 +98,15 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li className="pt-2">
+                <Link
+                  href="/admin"
+                  className="inline-flex items-center gap-2 rounded-xl bg-navy-900 hover:bg-CareBusiness-600 border border-navy-700/80 px-3.5 py-2 text-xs font-bold text-sky-300 hover:text-white transition-all duration-200 shadow-xs"
+                >
+                  <LayoutDashboard className="h-3.5 w-3.5" />
+                  <span>Admin Dashboard &amp; Staff Portal</span>
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -110,7 +120,7 @@ export function SiteFooter() {
                     href={`/services/${s.slug}`}
                     className="group text-sm text-navy-300 hover:text-white transition-all duration-200 flex items-center gap-2"
                   >
-                    <span className="h-1 w-0 bg-care-500 rounded-full group-hover:w-3 transition-all duration-300" />
+                    <span className="h-1 w-0 bg-gold-400 rounded-full group-hover:w-3 transition-all duration-300" />
                     {s.title}
                   </Link>
                 </li>
@@ -148,8 +158,11 @@ export function SiteFooter() {
             <div className="mt-6 p-4 rounded-xl bg-navy-900/50 border border-navy-800">
               <p className="text-xs text-navy-300 font-medium">Office Hours</p>
               <p className="text-sm font-semibold text-white mt-1">{SITE.officeHours}</p>
-              <p className="text-xs text-navy-300 mt-2">Care Business Group Limited</p>
+              <p className="text-xs text-navy-300 mt-2">Double Crown Healthcare Limited</p>
               <p className="text-xs text-navy-300">Registered in Scotland · Co. No. {SITE.companyNumber}</p>
+              <p className="text-xs text-navy-300 mt-1 border-t border-navy-800 pt-1">Care Inspectorate Registered</p>
+              <p className="text-[11px] text-navy-300">No. {SITE.registrationNumber} ({SITE.serviceType})</p>
+              <p className="text-[11px] text-navy-300">Manager: {SITE.registeredManager}</p>
             </div>
           </div>
         </div>
@@ -157,11 +170,27 @@ export function SiteFooter() {
 
       {/* Bottom bar */}
       <div className="border-t border-navy-800/50">
-        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-3">
-          <p className="text-xs text-navy-300">
-            &copy; {new Date().getFullYear()} {SITE.name} Limited. Registered in Scotland. Company No. {SITE.companyNumber}. All rights reserved.
-          </p>
-          <div className="flex flex-wrap gap-5 text-xs text-navy-300">
+        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8 py-5 flex flex-col lg:flex-row justify-between items-center gap-4">
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-left">
+            <p className="text-xs text-navy-300">
+              &copy; {new Date().getFullYear()} {SITE.name}. Registered in Scotland. Company No. {SITE.companyNumber}. All rights reserved.
+            </p>
+            <span className="hidden sm:inline text-navy-700">&bull;</span>
+            {/* Builder Signature Stamp — Compact, Prestigious & Zero Vertical Bloat */}
+            <div
+              title="Engineered & Built by PrimeClovis Management Solutions and Technologies"
+              className="inline-flex items-center gap-2 rounded-full bg-navy-900/90 border border-sky-500/25 px-3.5 py-1 text-[11px] text-slate-300 shadow-[0_0_20px_rgba(56,189,248,0.08)]"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-sky-400 shadow-[0_0_8px_#38bdf8]" />
+              <span className="text-slate-400">Built by</span>
+              <span className="font-extrabold tracking-wide bg-gradient-to-r from-sky-300 via-white to-amber-300 bg-clip-text text-transparent">
+                PrimeClovis Management Solutions &amp; Technologies
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap justify-center gap-5 text-xs text-navy-300">
+            <Link href="/admin" className="text-sky-400 hover:text-white font-semibold transition-colors">Admin Portal</Link>
             <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link href="/cookies" className="hover:text-white transition-colors">Cookie Policy</Link>
             <Link href="/accessibility" className="hover:text-white transition-colors">Accessibility</Link>
@@ -173,4 +202,3 @@ export function SiteFooter() {
     </footer>
   );
 }
-

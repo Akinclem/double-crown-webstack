@@ -1,0 +1,31 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Double Crown Healthcare — Local PostgreSQL 17 (Supabase-Compatible)
+# Port: 55322 -> 5432 | Database: double_crown_web
+# Usage:
+#   docker compose up -d
+#   npm run db:seed
+# ─────────────────────────────────────────────────────────────────────────────
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: double_crown_postgres
+    restart: unless-stopped
+    ports:
+      - "55322:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: double_crown_web
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - double_crown_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d double_crown_web"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  double_crown_pgdata:
+    name: double_crown_pgdata
+

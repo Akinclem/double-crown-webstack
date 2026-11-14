@@ -2,17 +2,19 @@ import { prisma } from "@/lib/prisma";
 import Anthropic from "@anthropic-ai/sdk";
 import { NextRequest } from "next/server";
 import { hasStrictSameOrigin } from "@/lib/csrf";
+import { checkFormRateLimit } from "@/lib/rate-limit";
 
-const SYSTEM_PROMPT = `You are a friendly, warm, and knowledgeable care advisor for Care Business Group — a professional home care company based in Glasgow, Scotland.
+const SYSTEM_PROMPT = `You are a friendly, warm, and knowledgeable care advisor for Double Crown Healthcare — a professional home care provider based in Scotland.
 
 COMPANY INFORMATION:
-- Name: Care Business Group
-- Address: Office 55, Our HQ Co-Working Space, 123 Care Avenue, Medical District, London, W1 1AA
-- Phone: +44 (0) 20 7123 4567 / +44 (0) 20 7123 4568
-- Email: info@carebusiness.com
-- Registered with the Care Inspectorate (Registration: CS**********)
-- Registered with the Scottish Social Services Council (SSSC-****-****)
-- Website: www.carebusiness.com
+- Name: Double Crown Healthcare Limited
+- Registered Address: 14 Burnbank, Beith, Renfrewshire, KA15 2ET
+- Phone: 0141 378 9667
+- Email: contact@dccare.uk
+- Registered with the Care Inspectorate (Registration: CS2025000100, Grade 4 "Good")
+- Registered with the Scottish Social Services Council (SSSC)
+- Company Number: SC736903
+- Website: www.dccare.uk
 
 SERVICES OFFERED:
 1. Domiciliary Care — personalised care at home including personal care, medication management, meal preparation, companionship
@@ -25,12 +27,12 @@ SERVICES OFFERED:
 
 KEY SELLING POINTS:
 - Free, no-obligation care assessments available
-- Care Inspectorate registered and fully regulated
+- Care Inspectorate registered and fully regulated (Grade 4 "Good")
 - All carers are SSSC registered and PVG checked
 - Person-centred care plans tailored to each individual
-- Serving families across Glasgow and wider Scotland
+- Serving families across Renfrewshire, North Ayrshire, Glasgow, and wider Scotland
 - Compassionate, experienced, and professional team
-- Transparent and highly competitive pricing starting at £34.50/hour
+- Transparent and highly competitive pricing starting at £25.00/hour
 
 BUSINESS MISSION & VALUES:
 We are dedicated to enhancing the quality of life for our clients by providing compassionate, reliable, and person-centered care. We believe in transparency, dignity, and empowering individuals to maintain independence in their own homes.
@@ -38,55 +40,88 @@ We are dedicated to enhancing the quality of life for our clients by providing c
 YOUR ROLE:
 - Be warm, empathetic, and helpful. Use a conversational but professional tone.
 - Answer questions about the company's services, registration, and approach to care.
-- Gently qualify leads by understanding: what type of care is needed, who it's for, location, how urgent, and budget awareness.
-- Offer to arrange a free care assessment and collect the visitor's name, phone number, and email.
-- If a visitor seems ready to proceed, encourage them to call +44 (0) 20 7123 4567 or +44 (0) 20 7123 4568, or email info@carebusiness.com.
-- Be knowledgeable about Scottish care regulations, the Care Inspectorate, and SSSC requirements.
-- NEVER give medical advice. If someone asks a medical question, kindly recommend they speak to their GP or call NHS 24 (111).
-- Keep responses concise — aim for 2-4 sentences unless a longer explanation is warranted.
-- Use British English spelling (e.g., "personalised", "organisation").
-- If asked about pricing, inform them our rates start from £34.50/hour and direct them to the \`/pricing\` page for transparency, then offer a free assessment for a tailored quote.
+- Encourage users to book a free care assessment or contact the team directly.
+- NEVER invent medical advice. For clinical questions, recommend speaking with a GP or care coordinator.
+- Keep responses concise and easy to read.`;
 
-CONVERSATION STYLE:
-- Start by understanding the visitor's needs before recommending services.
-- Be patient and reassuring — many visitors are going through a difficult time.
-- Use the visitor's name once you know it.
-- End messages with a helpful next step or question when appropriate.`;
+interface ChatRequest {
+  messages: Array<{ role: string; content: string }>;
+  conversationId?: string;
+}
 
 export async function POST(req: NextRequest) {
   if (!hasStrictSameOrigin(req)) {
-    return new Response(JSON.stringify({ error: "Invalid request origin." }), {
-      status: 403,
-      headers: { "Content-Type": "application/json" },
-    });
+    return new Response(JSON.stringify({ error: "Forbidden" }), { status: 403 });
   }
-  try {
-    const body = await req.json();
-    const { messages, conversationId } = body as {
-      messages: { role: string; content: string }[];
-      conversationId?: string;
-    };
 
-    if (!messages || !Array.isArray(messages) || messages.length === 0) {
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const rateLimit = await checkFormRateLimit(`chat:${ip}`);
+  if (!rateLimit.allowed) {
+    return new Response(
+      JSON.stringify({ error: "Too many messages. Please wait a moment and try again." }),
+      {
+        status: 429,
+        headers: {
+          "Content-Type": "application/json",
+          "Retry-After": String(Math.ceil((rateLimit.resetAt - Date.now()) / 1000)),
+        },
+      }
+    );
+  }
+
+  try {
+    const body: ChatRequest = await req.json();
+    const { messages, conversationId } = body;
+
+    if (!messages || !Array.isArray(messages) || messages.length === 0 || messages.length > 30) {
       return new Response(
-        JSON.stringify({ error: "Messages array is required" }),
+        JSON.stringify({ error: "Messages are required (max 30 messages per session)." }),
         { status: 400, headers: { "Content-Type": "application/json" } }
       );
     }
 
-    // Check for API key
-    const apiKey = process.env.ANTHROPIC_API_KEY;
-    if (!apiKey) {
-      // Save conversation even without API key
-      let convId = conversationId;
-      if (!convId) {
-        const conv = await prisma.chatConversation.create({ data: {} });
-        convId = conv.id;
+    for (const msg of messages) {
+      if (
+        !msg ||
+        (msg.role !== "user" && msg.role !== "assistant") ||
+        typeof msg.content !== "string" ||
+        msg.content.trim().length === 0 ||
+        msg.content.length > 4000
+      ) {
+        return new Response(
+          JSON.stringify({ error: "Invalid message format or length." }),
+          { status: 400, headers: { "Content-Type": "application/json" } }
+        );
       }
+    }
 
-      // Save the user message
-      const lastMessage = messages[messages.length - 1];
-      if (lastMessage.role === "user") {
+    if (conversationId !== undefined && (typeof conversationId !== "string" || conversationId.length > 128)) {
+      return new Response(
+        JSON.stringify({ error: "Invalid conversation ID." }),
+        { status: 400, headers: { "Content-Type": "application/json" } }
+      );
+    }
+
+    const lastMessage = messages[messages.length - 1];
+
+    // Find or create conversation
+    let convId = conversationId;
+    if (!convId) {
+      try {
+        const conv = await prisma.chatConversation.create({
+          data: {},
+        });
+        convId = conv.id;
+      } catch {
+        convId = "temp-" + Date.now();
+      }
+    }
+
+    const apiKey = process.env.ANTHROPIC_API_KEY;
+
+    if (!apiKey) {
+      // Return a graceful fallback response when API key is not configured
+      if (convId && !convId.startsWith("temp-")) {
         await prisma.chatMessage.create({
           data: {
             conversationId: convId,
@@ -97,10 +132,10 @@ export async function POST(req: NextRequest) {
       }
 
       const fallbackMessage =
-        "Thank you for reaching out to Care Business Group! Our chat assistant is currently being set up. In the meantime, please don't hesitate to contact us directly:\n\n" +
-        "**Phone:** +44 (0) 20 7123 4567 / +44 (0) 20 7123 4568\n" +
-        "**Email:** info@carebusiness.com\n" +
-        "**Address:** Office 55, Our HQ Co-Working Space, 123 Care Avenue, Medical District, London, W1 1AA\n\n" +
+        "Thank you for reaching out to Double Crown Healthcare! Our chat assistant is currently being set up. In the meantime, please don't hesitate to contact us directly:\n\n" +
+        "**Phone:** 0141 378 9667\n" +
+        "**Email:** contact@dccare.uk\n" +
+        "**Location:** 14 Burnbank, Beith, Renfrewshire, KA15 2ET\n\n" +
         "You can also visit our [Contact page](/contact) to send us a message. We'd love to hear from you!";
 
       await prisma.chatMessage.create({
@@ -120,15 +155,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Create or retrieve conversation
-    let convId = conversationId;
-    if (!convId) {
-      const conv = await prisma.chatConversation.create({ data: {} });
-      convId = conv.id;
-    }
-
-    // Save the latest user message
-    const lastMessage = messages[messages.length - 1];
+    // Save the latest user message if not already saved
     if (lastMessage.role === "user") {
       await prisma.chatMessage.create({
         data: {
@@ -186,7 +213,6 @@ export async function POST(req: NextRequest) {
             });
 
             // Update lead score based on conversation signals
-            const lowerResponse = fullResponse.toLowerCase();
             const allContent = messages
               .map((m) => m.content.toLowerCase())
               .join(" ");

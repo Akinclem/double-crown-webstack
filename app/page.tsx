@@ -3,56 +3,61 @@ import { prisma } from "@/lib/prisma";
 import { HomePageClient } from "@/components/home/HomePageClient";
 
 export const metadata: Metadata = {
+  title: "Double Crown Healthcare Limited — Premier Home Care & Housing Support in Scotland",
+  description:
+    "Double Crown Healthcare Limited provides compassionate, Care Inspectorate registered home care, live-in care, and housing support across Beith, Renfrewshire, North Ayrshire, and Greater Glasgow.",
   alternates: {
-    canonical: "https://www.carebusiness.com/",
+    canonical: "https://dccare.uk/",
   },
 };
 
-// Pure SSG — 100% static HTML served directly from Netlify Edge CDN (0ms TTFB)
-export const dynamic = "force-static";
+export const revalidate = 60;
 
-const DEFAULT_TESTIMONIALS = [
-  {
-    quote: "Care Business Group provided exceptional support for my mother. The carers are punctual, compassionate, and attentive.",
-    name: "Margaret S.",
-    relation: "Family Member, Glasgow",
-    rating: 5,
-  },
-  {
-    quote: "Professional, reliable, and deeply respectful home care service. They tailored everything around our family routine.",
-    name: "David K.",
-    relation: "Client Relative, Paisley",
-    rating: 5,
-  },
-  {
-    quote: "The live-in care service gave us total peace of mind. Highly recommend CareBusiness to anyone seeking quality care in Scotland.",
-    name: "Eleanor B.",
-    relation: "Client, East Kilbride",
-    rating: 5,
-  },
-];
+type TestimonialItem = {
+  quote: string;
+  name: string;
+  relation: string;
+  rating: number;
+};
 
-export default async function HomePage() {
-  let testimonials = DEFAULT_TESTIMONIALS;
+let cachedTestimonials: { data: TestimonialItem[]; expiresAt: number } | null = null;
 
-  try {
-    const dbReviews = await prisma.review.findMany({
-      where: { approved: true },
-      orderBy: [{ featured: "desc" }, { createdAt: "desc" }],
-      take: 3,
-    });
-
-    if (dbReviews.length > 0) {
-      testimonials = dbReviews.map((r) => ({
-        quote: r.content,
-        name: r.reviewerName,
-        relation: r.relationship,
-        rating: r.rating,
-      }));
-    }
-  } catch {
-    // Fallback to default testimonials if DB unavailable during static build
+async function getHomeTestimonials(): Promise<TestimonialItem[]> {
+  if (cachedTestimonials && Date.now() < cachedTestimonials.expiresAt) {
+    return cachedTestimonials.data;
   }
 
+  try {
+    const dbReviews = await Promise.race([
+      prisma.review.findMany({
+        where: { approved: true },
+        orderBy: [{ featured: "desc" }, { createdAt: "desc" }],
+        take: 12,
+      }),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error("home-reviews-timeout")), 1200)
+      ),
+    ]);
+
+    const mapped =
+      dbReviews.length > 0
+        ? dbReviews.map((r) => ({
+            quote: r.content,
+            name: r.reviewerName,
+            relation: r.relationship,
+            rating: r.rating,
+          }))
+        : [];
+
+    cachedTestimonials = { data: mapped, expiresAt: Date.now() + 60_000 };
+    return mapped;
+  } catch {
+    cachedTestimonials = { data: [], expiresAt: Date.now() + 30_000 };
+    return [];
+  }
+}
+
+export default async function HomePage() {
+  const testimonials = await getHomeTestimonials();
   return <HomePageClient testimonials={testimonials} />;
 }

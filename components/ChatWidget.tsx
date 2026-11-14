@@ -4,6 +4,7 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { MessageCircle, Send, X, User, Bot } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { SITE } from "@/lib/constants";
 
 interface Message {
   id: string;
@@ -15,7 +16,7 @@ const WELCOME_MESSAGE: Message = {
   id: "welcome",
   role: "assistant",
   content:
-    "Hello! Welcome to Care Business Group. I'm here to help you with any questions about our home care services. Whether you're looking for care for yourself or a loved one, I'd be happy to guide you.\n\nHow can I help you today?",
+    "Hello! Welcome to Double Crown Healthcare. I'm here to help you with any questions about our home care services. Whether you're looking for care for yourself or a loved one, I'd be happy to guide you.\n\nHow can I help you today?",
 };
 
 export function ChatWidget() {
@@ -124,7 +125,7 @@ export function ChatWidget() {
                         ? {
                           ...m,
                           content:
-                            "I apologise, something went wrong. Please try again or call us on +44 (0) 20 7123 4567 or +44 (0) 20 7123 4568.",
+                            `I apologise, something went wrong. Please try again or call us on ${SITE.phone}.`,
                         }
                         : m
                     )
@@ -149,7 +150,7 @@ export function ChatWidget() {
             role: "assistant",
             content:
               data.message ||
-              "I apologise, I'm having trouble responding right now. Please call us on +44 (0) 20 7123 4567 or +44 (0) 20 7123 4568.",
+              `I apologise, I'm having trouble responding right now. Please call us on ${SITE.phone}.`,
           },
         ]);
       }
@@ -160,7 +161,7 @@ export function ChatWidget() {
           id: `error-${Date.now()}`,
           role: "assistant",
           content:
-            "I apologise, I'm having trouble connecting right now. Please try again in a moment, or contact us directly at +44 (0) 20 7123 4567 or +44 (0) 20 7123 4568, or info@carebusiness.com.",
+            `I apologise, I'm having trouble connecting right now. Please try again in a moment, or contact us directly at ${SITE.phone}, or ${SITE.email}.`,
         },
       ]);
     } finally {
@@ -234,7 +235,7 @@ export function ChatWidget() {
             transition={reduceMotion ? { duration: 0 } : { type: "spring", duration: 0.32, bounce: 0.12 }}
             className="fixed bottom-6 right-6 z-50 flex flex-col overflow-hidden rounded-2xl shadow-2xl border border-gray-200 bg-white w-[calc(100vw-3rem)] sm:w-[400px] h-[min(550px,calc(100vh-3rem))]"
             role="dialog"
-            aria-label="Chat with Care Business Group"
+            aria-label="Chat with Double Crown Healthcare"
           >
             {/* Header */}
             <div className="flex items-center justify-between bg-gradient-to-r from-navy-950 to-CareBusiness-900 px-4 py-3 text-white shrink-0">
@@ -244,7 +245,7 @@ export function ChatWidget() {
                 </div>
                 <div>
                   <h3 className="font-display text-sm font-semibold leading-tight">
-                    CareBusiness Care Advisor
+                    Double Crown Care Advisor
                   </h3>
                   <p className="text-[11px] text-white/70">
                     Here to help with your care needs
@@ -349,7 +350,7 @@ export function ChatWidget() {
                 </button>
               </div>
               <p className="mt-2 text-center text-[10px] text-gray-400 font-body">
-                Powered by AI &middot; Care Business Group
+                Powered by AI &middot; Double Crown Healthcare
               </p>
             </div>
           </motion.div>

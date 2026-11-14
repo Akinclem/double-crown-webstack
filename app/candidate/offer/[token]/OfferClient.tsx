@@ -106,12 +106,12 @@ export default function OfferClient({ offer, token }: OfferProps) {
                     <div className="flex justify-center mb-1">
                         <img
                             src="/care_logo_transparent.png"
-                            alt="Care Business Group Logo"
+                            alt="Double Crown Healthcare Limited Logo"
                             className="h-16 sm:h-20 w-auto object-contain"
                         />
                     </div>
                     <h1 className="text-xl sm:text-2xl font-extrabold text-navy-900 tracking-tight">
-                        Care Business Group LIMITED
+                        DOUBLE CROWN HEALTHCARE LIMITED
                     </h1>
                     <p className="text-xs text-gray-500 font-medium max-w-xl mx-auto leading-relaxed">
                         {SITE.address}  •  Tel: {SITE.phoneDisplay}  •  Email: {SITE.email}

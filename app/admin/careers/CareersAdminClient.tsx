@@ -255,7 +255,7 @@ export default function CareersAdminClient() {
                 Back to Dashboard
               </Link>
               <h1 className="font-display text-4xl font-bold text-white mb-2">Manage Career Openings</h1>
-              <p className="text-navy-200">Add, edit, or remove job roles for Care Business Group.</p>
+              <p className="text-navy-200">Add, edit, or remove job roles for Double Crown Healthcare.</p>
             </div>
             <button
               onClick={() => openModal()}

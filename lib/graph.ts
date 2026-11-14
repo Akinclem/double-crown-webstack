@@ -122,7 +122,7 @@ async function extractOrGenerateTeamsLink(
  */
 export async function createTeamsMeeting(params: CreateTeamsMeetingParams): Promise<GraphEventResult> {
     const token = await getGraphAccessToken();
-    const organiserEmail = process.env.AZURE_ORGANISER_EMAIL || SITE.email || "info@carebusiness.com";
+    const organiserEmail = process.env.AZURE_ORGANISER_EMAIL || SITE.email || "contact@dccare.uk";
 
     // sendInvitations=none prevents Microsoft Exchange from firing a duplicate raw email to the candidate
     const eventUrl = `https://graph.microsoft.com/v1.0/users/${organiserEmail}/calendar/events?sendInvitations=none`;
@@ -206,7 +206,7 @@ export async function createTeamsMeeting(params: CreateTeamsMeetingParams): Prom
 export async function updateEventRsvpStatus(eventId: string, comment?: string): Promise<boolean> {
     try {
         const token = await getGraphAccessToken();
-        const organiserEmail = process.env.AZURE_ORGANISER_EMAIL || SITE.email || "info@carebusiness.com";
+        const organiserEmail = process.env.AZURE_ORGANISER_EMAIL || SITE.email || "contact@dccare.uk";
         const url = `https://graph.microsoft.com/v1.0/users/${organiserEmail}/events/${eventId}/accept`;
         const res = await fetch(url, {
             method: "POST",
@@ -238,7 +238,7 @@ interface CreateInPersonAssessmentParams {
  */
 export async function createInPersonAssessmentEvent(params: CreateInPersonAssessmentParams): Promise<{ eventId: string }> {
     const token = await getGraphAccessToken();
-    const organiserEmail = process.env.AZURE_ORGANISER_EMAIL || SITE.email || "info@carebusiness.com";
+    const organiserEmail = process.env.AZURE_ORGANISER_EMAIL || SITE.email || "contact@dccare.uk";
 
     const eventUrl = `https://graph.microsoft.com/v1.0/users/${organiserEmail}/calendar/events?sendInvitations=none`;
 

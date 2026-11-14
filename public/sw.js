@@ -1,4 +1,4 @@
-const CACHE_NAME = "CareBusiness-care-v1";
+const CACHE_NAME = "double-crown-care-v1";
 const ASSETS_TO_CACHE = [
   "/",
   "/services",

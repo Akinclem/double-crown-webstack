@@ -5,7 +5,7 @@ import ApplyClient from "./ApplyClient";
 export const metadata: Metadata = {
     title: "Apply Now",
     description:
-        "Apply for a care role at Care Business Group. Complete our online application form — we review every application within 48 hours.",
+        "Apply for a care role at Double Crown Healthcare. Complete our online application form — we review every application within 48 hours.",
     alternates: {
         canonical: "/careers/apply",
     },

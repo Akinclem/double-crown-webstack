@@ -197,9 +197,9 @@ export default function ReferenceForm({ initialToken }: { initialToken?: string 
                     <h1 className="font-display text-2xl font-bold text-navy-900 mb-2">Link Invalid or Expired</h1>
                     <p className="text-navy-500 mb-6">{error}</p>
                     <p className="text-sm text-navy-400">
-                        Please contact Care Business Group at{" "}
-                        <a href="mailto:info@carebusiness.com" className="text-CareBusiness-600 underline">info@carebusiness.com</a>
-                        {" "}or call <a href="tel:07888326100" className="text-CareBusiness-600 underline">07888326100</a> for
+                        Please contact Double Crown Healthcare at{" "}
+                        <a href="mailto:contact@dccare.uk" className="text-CareBusiness-600 underline">contact@dccare.uk</a>
+                        {" "}or call <a href="tel:01413789667" className="text-CareBusiness-600 underline">0141 378 9667</a> for
                         a new reference link.
                     </p>
                 </div>
@@ -239,7 +239,7 @@ export default function ReferenceForm({ initialToken }: { initialToken?: string 
                         Employment Reference Form
                     </h1>
                     <p className="mt-3 text-navy-200 text-lg">
-                        Care Business Group
+                        Double Crown Healthcare Limited
                     </p>
                 </div>
             </div>
@@ -559,7 +559,7 @@ export default function ReferenceForm({ initialToken }: { initialToken?: string 
                                 I confirm that the information provided in this reference is accurate and given in good faith.
                                 I understand that this information will be used to assess the applicant&apos;s suitability for
                                 employment in a regulated care setting. I consent to this information being shared with
-                                Care Business Group for recruitment purposes.
+                                Double Crown Healthcare Limited for recruitment purposes.
                             </p>
                         </div>
 
@@ -579,12 +579,12 @@ export default function ReferenceForm({ initialToken }: { initialToken?: string 
                         </div>
 
                         <div className="mt-4 text-xs text-navy-400 leading-relaxed">
-                            <strong>Privacy Notice:</strong> Your responses will be stored securely by Care Business Group
+                            <strong>Privacy Notice:</strong> Your responses will be stored securely by Double Crown Healthcare Limited
                             and used solely for assessing the applicant&apos;s suitability for employment. Data will be retained for
                             6 months (unsuccessful applications) or duration of employment + 6 years (successful applicants) in
                             compliance with UK GDPR and the Data Protection Act 2018. Our lawful basis is legitimate interest
                             under Article 6(1)(f). For more information, please contact{" "}
-                            <a href="mailto:info@carebusiness.com" className="text-CareBusiness-600 underline">info@carebusiness.com</a>.
+                            <a href="mailto:contact@dccare.uk" className="text-CareBusiness-600 underline">contact@dccare.uk</a>.
                         </div>
                     </section>
 

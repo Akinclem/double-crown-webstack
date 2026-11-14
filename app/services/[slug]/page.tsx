@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: `/services/${resolvedParams.slug}`,
     },
     openGraph: {
-      title: `${service.title} | Care Business Group`,
+      title: `${service.title} | Double Crown Healthcare`,
       description: service.shortDesc,
       images: service.image ? [{ url: service.image }] : undefined,
     },

@@ -11,7 +11,7 @@ const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
   : null;
 
-const FROM_EMAIL = process.env.EMAIL_FROM || `${SITE.name} <noreply@carebusiness.com>`;
+const FROM_EMAIL = process.env.EMAIL_FROM || `${SITE.name} <noreply@dccare.uk>`;
 
 function getBaseUrl(): string {
   return process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3010";

@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 
-const SEED_POSTS = [
+export const SEED_POSTS = [
     {
         title: "What to Look for When Choosing a Home Care Provider in Glasgow",
         slug: "choosing-home-care-provider-glasgow",
@@ -12,7 +12,7 @@ const SEED_POSTS = [
         readingTime: 8,
         coverImage: "/images/blog/choosing-care-provider.jpg",
         tags: JSON.stringify(["home care", "Glasgow", "choosing care", "family guide"]),
-        seoTitle: "How to Choose a Home Care Provider in Glasgow | Care Business",
+        seoTitle: "How to Choose a Home Care Provider in Glasgow | Double Crown",
         seoDescription:
             "A comprehensive guide for Glasgow families on what to look for when choosing a home care provider. Learn about registration, care standards, and key questions to ask.",
         content: `<h2>Making the Right Choice for Your Loved One</h2>
@@ -27,7 +27,7 @@ const SEED_POSTS = [
 <li><strong>Quality of staffing</strong> — Are carers properly trained and supported?</li>
 <li><strong>Quality of management and leadership</strong> — Is the service well-led?</li>
 </ul>
-<p>A grade of 4 (Good) or above across all areas is a strong indicator of quality. At Care Business Group, we are proud of our outstanding Care Inspectorate ratings, which reflect our commitment to excellence in every aspect of our service.</p>
+<p>A grade of 4 (Good) or above across all areas is a strong indicator of quality. At Double Crown Healthcare, we are proud of our outstanding Care Inspectorate ratings, which reflect our commitment to excellence in every aspect of our service.</p>
 
 <h2>2. Ask About Carer Training and Qualifications</h2>
 <p>The quality of care your loved one receives depends directly on the skills and knowledge of their carer. Ask potential providers about their training programmes. Good providers will offer:</p>
@@ -75,14 +75,14 @@ const SEED_POSTS = [
 
 <h2>6. Flexibility and Range of Services</h2>
 <p>Care needs can change over time, so it is important to choose a provider that can adapt. Whether your loved one needs just a few hours of companionship each week today, or may require more intensive support in the future, a versatile provider can grow with your needs without the disruption of switching services.</p>
-<p>At Care Business, we offer everything from domiciliary care and companionship visits through to live-in care, complex nursing care, and specialist dementia support — all under one roof, all delivered by our own trained team.</p>
+<p>At Double Crown, we offer everything from domiciliary care and companionship visits through to live-in care, complex nursing care, and specialist dementia support — all under one roof, all delivered by our own trained team.</p>
 
 <h2>7. What Real Families Say</h2>
 <p>Online reviews, testimonials, and word-of-mouth recommendations from other families are invaluable. Look for consistent themes in positive feedback — reliability, kindness, professionalism, and genuine care. Do not be put off by the occasional less-than-perfect review, but do pay attention to how the provider responded to it. A good provider takes feedback seriously and uses it to improve.</p>
 
 <h2>Taking the Next Step</h2>
 <p>Choosing a home care provider is a deeply personal decision, and there is no one-size-fits-all answer. We encourage you to visit providers, ask plenty of questions, and trust your instincts. The right provider will make you feel listened to, respected, and confident that your loved one is in safe, compassionate hands.</p>
-<p>If you would like to speak with our team about care for a family member in Glasgow, we are always happy to have an informal, no-obligation conversation. Contact Care Business Group on <strong>+44 (0) 20 7123 4567 / +44 (0) 20 7123 4568</strong> or email <strong>info@carebusiness.com</strong>.</p>`,
+<p>If you would like to speak with our team about care for a family member in Glasgow, we are always happy to have an informal, no-obligation conversation. Contact Double Crown Healthcare on <strong>0141 378 9667</strong> or email <strong>contact@dccare.uk</strong>.</p>`,
     },
     {
         title: "Understanding Dementia: A Compassionate Guide for Families",
@@ -95,7 +95,7 @@ const SEED_POSTS = [
         readingTime: 10,
         coverImage: "/images/blog/dementia-guide.jpg",
         tags: JSON.stringify(["dementia", "Alzheimer's", "family support", "Scotland"]),
-        seoTitle: "Understanding Dementia: A Guide for Families in Scotland | Care Business",
+        seoTitle: "Understanding Dementia: A Guide for Families in Scotland | Double Crown",
         seoDescription:
             "A compassionate, practical guide for families navigating a dementia diagnosis in Scotland. Learn about symptoms, care options, and how to access support.",
         content: `<h2>When Someone You Love Is Diagnosed with Dementia</h2>
@@ -161,10 +161,10 @@ const SEED_POSTS = [
 <li>Consider professional home care support to share the load</li>
 </ul>
 
-<h2>How Care Business Can Help</h2>
+<h2>How Double Crown Can Help</h2>
 <p>Our dementia care specialists are trained in person-centred approaches that prioritise dignity, comfort, and quality of life. We understand that every person's experience of dementia is unique, and we create care plans that reflect individual histories, preferences, and routines.</p>
 <p>Whether your loved one needs a few hours of companionship each week or full-time live-in care, our team is here to support your family every step of the way. We also work closely with GPs, community mental health teams, and Alzheimer Scotland to ensure joined-up care.</p>
-<p>To discuss dementia care for your family, please call us on <strong>+44 (0) 20 7123 4567 / +44 (0) 20 7123 4568</strong>. There is no obligation, and we are always happy to listen.</p>`,
+<p>To discuss dementia care for your family, please call us on <strong>0141 378 9667</strong>. There is no obligation, and we are always happy to listen.</p>`,
     },
     {
         title: "The Benefits of Live-In Care vs Residential Care Homes",
@@ -177,7 +177,7 @@ const SEED_POSTS = [
         readingTime: 7,
         coverImage: "/images/blog/live-in-care.jpg",
         tags: JSON.stringify(["live-in care", "care homes", "comparison", "home care"]),
-        seoTitle: "Live-In Care vs Care Homes: Which Is Right for Your Family? | Care Business",
+        seoTitle: "Live-In Care vs Care Homes: Which Is Right for Your Family? | Double Crown",
         seoDescription:
             "Compare live-in care and residential care homes across cost, quality of life, and personalisation. A practical guide for families in Scotland.",
         content: `<h2>A Decision That Matters</h2>
@@ -242,8 +242,8 @@ const SEED_POSTS = [
 </ul>
 
 <h2>Our Recommendation</h2>
-<p>At Care Business Group, we believe everyone deserves to receive care in the way that suits them best. We offer both visiting domiciliary care and live-in care, and we are always honest with families about which option we think will work best for their situation.</p>
-<p>If you would like to discuss the options for your loved one, please get in touch. We offer free, no-obligation care assessments in Glasgow and the surrounding areas. Call us on <strong>+44 (0) 20 7123 4567 / +44 (0) 20 7123 4568</strong>.</p>`,
+<p>At Double Crown Healthcare, we believe everyone deserves to receive care in the way that suits them best. We offer both visiting domiciliary care and live-in care, and we are always honest with families about which option we think will work best for their situation.</p>
+<p>If you would like to discuss the options for your loved one, please get in touch. We offer free, no-obligation care assessments in Glasgow and the surrounding areas. Call us on <strong>0141 378 9667</strong>.</p>`,
     },
     {
         title: "Scotland's Care Standards: What Families Should Know in 2026",
@@ -256,7 +256,7 @@ const SEED_POSTS = [
         readingTime: 6,
         coverImage: "/images/blog/care-standards.jpg",
         tags: JSON.stringify(["care standards", "Scotland", "regulation", "Care Inspectorate"]),
-        seoTitle: "Scotland Care Standards 2026: What Families Need to Know | Care Business",
+        seoTitle: "Scotland Care Standards 2026: What Families Need to Know | Double Crown",
         seoDescription:
             "Stay informed about Scotland's care standards and regulations in 2026. Learn how these changes affect home care quality and what to expect from your care provider.",
         content: `<h2>Why Care Standards Matter to Your Family</h2>
@@ -271,7 +271,7 @@ const SEED_POSTS = [
 <li><strong>I have confidence in the organisation providing my care</strong> — Providers must be well-managed, transparent, and committed to continuous improvement.</li>
 <li><strong>I experience a high-quality environment if the organisation provides the premises</strong> — Physical environments should be safe, clean, and welcoming.</li>
 </ul>
-<p>These standards apply to all registered care services in Scotland, including home care agencies like Care Business Group. They are not optional — they form the basis of Care Inspectorate assessments.</p>
+<p>These standards apply to all registered care services in Scotland, including home care agencies like Double Crown Healthcare. They are not optional — they form the basis of Care Inspectorate assessments.</p>
 
 <h2>The Role of the Care Inspectorate</h2>
 <p>The Care Inspectorate is Scotland's independent regulator of care services. Their responsibilities include:</p>
@@ -319,9 +319,9 @@ const SEED_POSTS = [
 <li>Stronger accountability when things go wrong</li>
 </ul>
 
-<h2>Our Commitment at Care Business</h2>
-<p>At Care Business Group, we do not simply aim to meet minimum standards — we aim to exceed them. We are proud of our Care Inspectorate grades, our fully SSSC-registered workforce, our investment in ongoing training, and our transparent, family-centred approach to care.</p>
-<p>If you have questions about care standards or would like to discuss care for a loved one, our team is always available. Call us on <strong>+44 (0) 20 7123 4567 / +44 (0) 20 7123 4568</strong> or email <strong>info@carebusiness.com</strong>.</p>`,
+<h2>Our Commitment at Double Crown</h2>
+<p>At Double Crown Healthcare, we do not simply aim to meet minimum standards — we aim to exceed them. We are proud of our Care Inspectorate grades, our fully SSSC-registered workforce, our investment in ongoing training, and our transparent, family-centred approach to care.</p>
+<p>If you have questions about care standards or would like to discuss care for a loved one, our team is always available. Call us on <strong>0141 378 9667</strong> or email <strong>contact@dccare.uk</strong>.</p>`,
     },
     {
         title: "How Respite Care Supports the Whole Family",
@@ -334,7 +334,7 @@ const SEED_POSTS = [
         readingTime: 6,
         coverImage: "/images/blog/respite-care.jpg",
         tags: JSON.stringify(["respite care", "family carers", "wellbeing", "carer support"]),
-        seoTitle: "How Respite Care Supports the Whole Family | Care Business Glasgow",
+        seoTitle: "How Respite Care Supports the Whole Family | Double Crown Glasgow",
         seoDescription:
             "Learn how respite care benefits both family carers and the people they support. Discover respite options in Glasgow and how to arrange a break.",
         content: `<h2>The Hidden Weight of Family Caring</h2>
@@ -380,7 +380,7 @@ const SEED_POSTS = [
 <li><strong>Glasgow City Council Social Work</strong> — You can request a carer's assessment, which may lead to funded respite provision.</li>
 <li><strong>Self-Directed Support (SDS)</strong> — Scotland's SDS framework gives you the option to choose and control your own support, including arranging respite with a provider of your choice.</li>
 <li><strong>Carers' organisations</strong> — Glasgow has several carer support organisations, including the Glasgow Carers Partnership and Carers Link, which can help you navigate your options.</li>
-<li><strong>Private respite care</strong> — If you prefer to arrange respite directly, home care providers like Care Business can set up short-term in-home care tailored to your needs.</li>
+<li><strong>Private respite care</strong> — If you prefer to arrange respite directly, home care providers like Double Crown can set up short-term in-home care tailored to your needs.</li>
 </ul>
 
 <h2>How to Make Respite Work</h2>
@@ -395,24 +395,24 @@ const SEED_POSTS = [
 
 <h2>You Deserve a Break</h2>
 <p>If you are caring for someone you love, please do not wait until you are exhausted to seek respite. You deserve support, and your loved one deserves a carer who is well-rested and emotionally present.</p>
-<p>At Care Business Group, we provide flexible respite care in Glasgow and the surrounding areas. Whether you need a few hours, a weekend, or several weeks of cover, our experienced team will ensure your loved one receives the same high standard of care you provide. Contact us on <strong>+44 (0) 20 7123 4567 / +44 (0) 20 7123 4568</strong> to arrange a free assessment.</p>`,
+<p>At Double Crown Healthcare, we provide flexible respite care in Glasgow and the surrounding areas. Whether you need a few hours, a weekend, or several weeks of cover, our experienced team will ensure your loved one receives the same high standard of care you provide. Contact us on <strong>0141 378 9667</strong> to arrange a free assessment.</p>`,
     },
     {
-        title: "Care Business Achieves Outstanding Care Inspectorate Rating",
+        title: "Double Crown Achieves Outstanding Care Inspectorate Rating",
         slug: "care-business-outstanding-care-inspectorate-rating",
         excerpt:
-            "We are proud to announce that Care Business Group has received outstanding grades from the Care Inspectorate, reflecting our team's unwavering dedication to quality care.",
+            "We are proud to announce that Double Crown Healthcare has received outstanding grades from the Care Inspectorate, reflecting our team's unwavering dedication to quality care.",
         category: "Company Updates",
         published: true,
         featured: false,
         readingTime: 5,
         coverImage: "/images/blog/care-inspectorate-rating.jpg",
         tags: JSON.stringify(["Care Inspectorate", "company news", "quality", "awards"]),
-        seoTitle: "Care Business Achieves Outstanding Care Inspectorate Rating | Glasgow",
+        seoTitle: "Double Crown Achieves Outstanding Care Inspectorate Rating | Glasgow",
         seoDescription:
-            "Care Business Group is proud to share its outstanding Care Inspectorate grades. Learn what this means for the families we support in Glasgow.",
+            "Double Crown Healthcare is proud to share its outstanding Care Inspectorate grades. Learn what this means for the families we support in Glasgow.",
         content: `<h2>Exceptional Grades Across All Quality Themes</h2>
-<p>We are delighted to share that Care Business Group has received outstanding grades following our latest Care Inspectorate assessment. This achievement reflects the incredible dedication, professionalism, and compassion of our entire team — from our frontline carers to our care coordinators, trainers, and management staff.</p>
+<p>We are delighted to share that Double Crown Healthcare has received outstanding grades following our latest Care Inspectorate assessment. This achievement reflects the incredible dedication, professionalism, and compassion of our entire team — from our frontline carers to our care coordinators, trainers, and management staff.</p>
 <p>The Care Inspectorate evaluates all registered care services in Scotland against rigorous national standards. Their inspections are thorough, independent, and designed to give families confidence about the quality of care their loved ones receive.</p>
 
 <h2>What the Inspectors Found</h2>
@@ -445,7 +445,7 @@ const SEED_POSTS = [
 </ul>
 
 <h2>Thank You to Our Team</h2>
-<p>This achievement belongs to every single member of the Care Business family. Our carers are the heart of what we do — they are the ones who show up every day, often in challenging circumstances, to provide compassionate, skilled, and reliable care. We are immensely proud of each and every one of them.</p>
+<p>This achievement belongs to every single member of the Double Crown family. Our carers are the heart of what we do — they are the ones who show up every day, often in challenging circumstances, to provide compassionate, skilled, and reliable care. We are immensely proud of each and every one of them.</p>
 <p>We also want to thank the families and individuals who shared their feedback with the inspectors. Your voices are central to how care quality is assessed, and your kind words are a source of enormous pride and motivation for our team.</p>
 
 <h2>Our Commitment Going Forward</h2>
@@ -460,7 +460,7 @@ const SEED_POSTS = [
 
 <h2>Interested in Our Services?</h2>
 <p>If you are looking for a trusted, highly-rated home care provider in Glasgow, we would love to hear from you. Whether you need a few hours of support each week or full-time live-in care, our team will work with you to create a care plan that is right for your family.</p>
-<p>Contact us on <strong>+44 (0) 20 7123 4567 / +44 (0) 20 7123 4568</strong> or email <strong>info@carebusiness.com</strong> to arrange a free, no-obligation care assessment. You can also read our full Care Inspectorate report on the <a href="https://www.careinspectorate.com" target="_blank" rel="noopener noreferrer">Care Inspectorate website</a>.</p>`,
+<p>Contact us on <strong>0141 378 9667</strong> or email <strong>contact@dccare.uk</strong> to arrange a free, no-obligation care assessment. You can also read our full Care Inspectorate report on the <a href="https://www.careinspectorate.com" target="_blank" rel="noopener noreferrer">Care Inspectorate website</a>.</p>`,
     },
 ];
 

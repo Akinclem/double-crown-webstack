@@ -153,13 +153,17 @@ export async function POST(req: NextRequest) {
             .randomBytes(4)
             .toString("hex")}${ext}`;
 
-        const uploadDir = path.join(process.cwd(), "public", "uploads", "blog");
-        await mkdir(uploadDir, { recursive: true });
-
         const buffer = Buffer.from(await image.arrayBuffer());
-        await writeFile(path.join(uploadDir, storedName), buffer);
+        let imageUrl = `/uploads/blog/${storedName}`;
 
-        const imageUrl = `/uploads/blog/${storedName}`;
+        try {
+            const uploadDir = path.join(process.cwd(), "public", "uploads", "blog");
+            await mkdir(uploadDir, { recursive: true });
+            await writeFile(path.join(uploadDir, storedName), buffer);
+        } catch {
+            // Serverless / read-only filesystem fallback: persist inline as data URI
+            imageUrl = `data:${image.type};base64,${buffer.toString("base64")}`;
+        }
 
         const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
         await prisma.auditLog.create({

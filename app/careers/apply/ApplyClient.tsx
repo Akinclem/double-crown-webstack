@@ -416,7 +416,7 @@ function ApplyForm({ initialJobs }: { initialJobs: JobListing[] }) {
             </section>
 
             <section className="bg-white py-10 sm:py-14">
-                <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+                <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
 
                     {/* Progress Steps */}
                     <div className="mb-10">
@@ -1051,7 +1051,7 @@ function ApplyForm({ initialJobs }: { initialJobs: JobListing[] }) {
                                         value={coverLetter}
                                         onChange={(e) => setCoverLetter(e.target.value)}
                                         className={inputClass + " resize-y"}
-                                        placeholder="Tell us why you'd like to join Care Business Group and what makes you a great fit for this role..."
+                                        placeholder="Tell us why you'd like to join Double Crown Healthcare and what makes you a great fit for this role..."
                                     />
                                 </div>
 
@@ -1092,7 +1092,7 @@ function ApplyForm({ initialJobs }: { initialJobs: JobListing[] }) {
                                     <label className="flex items-start gap-3 cursor-pointer">
                                         <input type="checkbox" checked={gdprConsent} onChange={(e) => setGdprConsent(e.target.checked)} className={checkClass} />
                                         <span className="text-sm text-navy-700">
-                                            I consent to Care Business Group Ltd processing my personal data for the purpose of
+                                            I consent to Double Crown Healthcare Limited processing my personal data for the purpose of
                                             this job application, in accordance with the UK GDPR and Data Protection Act 2018 <span className="text-red-500">*</span>
                                         </span>
                                     </label>
@@ -1101,7 +1101,7 @@ function ApplyForm({ initialJobs }: { initialJobs: JobListing[] }) {
                                         <input type="checkbox" checked={dataRetentionConsent} onChange={(e) => setDataRetentionConsent(e.target.checked)} className={checkClass} />
                                         <span className="text-sm text-navy-700">
                                             I consent to my application data being retained for up to 6 months for future vacancies.
-                                            I understand I can request deletion at any time by contacting info@carebusiness.com <span className="text-red-500">*</span>
+                                            I understand I can request deletion at any time by contacting contact@dccare.uk <span className="text-red-500">*</span>
                                         </span>
                                     </label>
 

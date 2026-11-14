@@ -92,8 +92,8 @@ export async function GET(
                 height: scaledLogo.height,
             });
         } else {
-            coverPage.drawText("Care Business Group", {
-                x: (pageWidth - fontBold.widthOfTextAtSize("Care Business Group", 16)) / 2,
+            coverPage.drawText("Double Crown Healthcare Limited", {
+                x: (pageWidth - fontBold.widthOfTextAtSize("Double Crown Healthcare Limited", 16)) / 2,
                 y: pageHeight - margin - 120,
                 size: 16,
                 font: fontBold,
@@ -164,7 +164,7 @@ export async function GET(
             color: rgb(0.35, 0.4, 0.48),
         });
 
-        const coverContactText = `Tel: ${SITE.phoneDisplay}    |    Email: ${SITE.email}    |    www.carebusiness.com`;
+        const coverContactText = `Tel: ${SITE.phoneDisplay}    |    Email: ${SITE.email}    |    www.dccare.uk`;
         const coverContactWidth = fontRegular.widthOfTextAtSize(coverContactText, 8);
         coverPage.drawText(coverContactText, {
             x: (pageWidth - coverContactWidth) / 2,
@@ -209,7 +209,7 @@ export async function GET(
             });
 
             // Center column: Phone, Email, Domain
-            const footerCenterText = `Tel: ${SITE.phoneDisplay}  •  ${SITE.email}  •  www.carebusiness.com`;
+            const footerCenterText = `Tel: ${SITE.phoneDisplay}  •  ${SITE.email}  •  www.dccare.uk`;
             const textWidth = fontRegular.widthOfTextAtSize(footerCenterText, 7);
             page.drawText(footerCenterText, {
                 x: (pageWidth - textWidth) / 2,

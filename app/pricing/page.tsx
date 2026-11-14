@@ -9,7 +9,7 @@ export const metadata: Metadata = {
     canonical: "/pricing",
   },
   openGraph: {
-    title: "Care Pricing | Care Business Group",
+    title: "Care Pricing | Double Crown Healthcare",
     description:
       "Honest, transparent care pricing tailored to your needs. Discover our competitive rates.",
   },

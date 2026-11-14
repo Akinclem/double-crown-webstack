@@ -646,7 +646,7 @@ model BlogPost {
   excerpt        String // short summary for cards / meta description
   content        String // full HTML/markdown content
   coverImage     String? // path or URL
-  author         String   @default("Care Business Group")
+  author         String   @default("Double Crown Healthcare Limited")
   category       String   @default("Care Advice") // Care Advice, Family Support, Industry News, Company Updates
   tags           String? // JSON array of tag strings
   published      Boolean  @default(false)

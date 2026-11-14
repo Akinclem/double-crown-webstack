@@ -395,7 +395,7 @@ export function MessagesClient() {
                             <div className="p-6 border-t border-navy-100 bg-navy-50/50">
                                 <p className="text-sm text-navy-600 mb-4">To reply to this enquiry, click the button below to open your default email client with the sender's details pre-filled.</p>
                                 <a 
-                                    href={`mailto:${selectedMsg.email}?subject=Re: Care Business - ${selectedMsg.type}&body=Dear ${selectedMsg.firstName},%0D%0A%0D%0AThank you for contacting Care Business Group.%0D%0A%0D%0A`}
+                                    href={`mailto:${selectedMsg.email}?subject=Re: Double Crown Healthcare - ${selectedMsg.type}&body=Dear ${selectedMsg.firstName},%0D%0A%0D%0AThank you for contacting Double Crown Healthcare.%0D%0A%0D%0A`}
                                     onClick={() => updateStatus(selectedMsg.id, "replied")}
                                     className="btn-shimmer inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-CareBusiness-500 to-CareBusiness-600 px-6 py-3 font-semibold text-white shadow-md shadow-CareBusiness-500/25 hover:shadow-lg hover:shadow-CareBusiness-500/30 transition-all hover:-translate-y-0.5"
                                 >

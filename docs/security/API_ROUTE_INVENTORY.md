@@ -30,7 +30,7 @@ Generated policy inventory. Middleware is defence in depth; the handler-level gu
 | `/api/admin/staff` | POST | PORTAL | SUPER_ADMIN |  |
 | `/api/admin/staff/[id]` | DELETE | DENIED | None | Returns 405; deactivate instead |
 | `/api/admin/staff/[id]` | PATCH | PORTAL | SUPER_ADMIN |  |
-| `/api/admin/stats` | GET | PORTAL | SUPER_ADMIN, SERVICE_MANAGER, DEPUTY_MANAGER, CARE_COORDINATOR |  |
+| `/api/admin/stats` | GET | PORTAL | SUPER_ADMIN, SERVICE_MANAGER, DEPUTY_MANAGER, CARE_COORDINATOR, QA_MANAGER |  |
 | `/api/admin/test-graph` | GET | PORTAL | SUPER_ADMIN |  |
 | `/api/applications` | GET | PORTAL | SUPER_ADMIN, SERVICE_MANAGER, DEPUTY_MANAGER, CARE_COORDINATOR |  |
 | `/api/applications` | POST | PUBLIC | None | Same-origin multipart submission |

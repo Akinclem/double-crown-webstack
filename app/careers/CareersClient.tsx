@@ -1,17 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { Heart, Award, Clock, TrendingUp, Users, CircleCheck, ArrowRight, Sparkles } from "lucide-react";
+import { Heart, Award, Clock, TrendingUp, Users, CircleCheck, ArrowRight, Sparkles, MapPin, Briefcase, ShieldCheck } from "lucide-react";
 import { ScrollReveal, ScrollRevealGroup, ScrollRevealItem } from "@/components/ui/ScrollReveal";
 
 const BENEFITS = [
-  { icon: TrendingUp, title: "Competitive Pay", desc: "Above industry-average rates with regular pay reviews.", gradient: "from-care-500 to-care-600" },
-  { icon: Award, title: "Paid Training", desc: "Full induction, ongoing CPD, and specialist certifications — all paid.", gradient: "from-CareBusiness-500 to-CareBusiness-600" },
-  { icon: Clock, title: "Flexible Hours", desc: "Full-time, part-time, and bank shifts available to suit your lifestyle.", gradient: "from-sunset-500 to-gold-500" },
-  { icon: Heart, title: "Supportive Team", desc: "Dedicated care coordinators and 24/7 on-call support.", gradient: "from-peak-500 to-sunset-500" },
-  { icon: Users, title: "Career Progression", desc: "Clear pathways from carer to senior carer, team leader, and beyond.", gradient: "from-gold-400 to-sunset-500" },
-  { icon: CircleCheck, title: "Pension & Benefits", desc: "Workplace pension, mileage allowance, and referral bonuses.", gradient: "from-CareBusiness-600 to-care-500" },
+  { icon: TrendingUp, title: "Competitive Pay", desc: "Above industry-average rates with regular performance & pay reviews.", accent: "blue" },
+  { icon: Award, title: "Fully Paid Training", desc: "Full induction, ongoing SVQ/CPD support, and specialist certifications.", accent: "red" },
+  { icon: Clock, title: "Flexible Working", desc: "Full-time, part-time, and weekend shifts designed to suit your lifestyle.", accent: "gold" },
+  { icon: Heart, title: "Supportive Leadership", desc: "Dedicated care coordinators and 24/7 on-call manager assistance.", accent: "blue" },
+  { icon: Users, title: "Career Progression", desc: "Structured pathways from carer to senior carer, QA lead, and care manager.", accent: "red" },
+  { icon: CircleCheck, title: "Mileage & Pension", desc: "Workplace pension contributions, travel time, and generous mileage allowance.", accent: "gold" },
 ];
 
 interface JobListing {
@@ -38,135 +39,238 @@ export default function CareersClient({ initialJobs }: { initialJobs: JobListing
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
-            className="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-1.5 text-sm text-CareBusiness-300 mb-6 backdrop-blur-sm"
+            className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200 px-4 py-1.5 text-xs sm:text-sm font-bold text-[#004aad] mb-6 shadow-sm"
           >
-            <Sparkles className="h-4 w-4" />
-            We&apos;re Hiring
+            <Sparkles className="h-4 w-4 text-[#f59e0b]" />
+            Now Hiring Across Scotland &middot; SSSC Registered Employer
           </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="font-display text-4xl sm:text-5xl font-bold"
+            className="font-display text-4xl sm:text-5xl font-extrabold text-navy-950 tracking-tight"
           >
-            Join Our Team
+            Join Double Crown Healthcare
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="mt-4 text-lg text-navy-200 max-w-2xl mx-auto"
+            className="mt-4 text-lg text-slate-600 max-w-3xl mx-auto font-medium leading-relaxed"
           >
-            Make a real difference in people&apos;s lives. We&apos;re looking for compassionate,
-            dedicated individuals who share our passion for outstanding care.
+            Make a genuine, lasting difference in people&apos;s lives. We are looking for compassionate,
+            dedicated professionals who share our commitment to person-centred care.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.3 }}
+            className="mt-8 flex flex-wrap justify-center gap-4"
           >
             <Link
               href="#openings"
-              className="mt-8 btn-shimmer inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-CareBusiness-500 to-CareBusiness-600 px-7 py-3.5 font-semibold text-white hover:from-CareBusiness-400 hover:to-CareBusiness-500 transition-all shadow-lg"
+              className="clay-btn-primary pressable-lift inline-flex items-center gap-2 px-7 py-3.5 font-bold text-white shadow-lg text-sm"
             >
-              View Open Roles <ArrowRight className="h-5 w-5" />
+              View Open Roles <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link
+              href="/careers/apply"
+              className="rounded-xl border border-slate-200 bg-white px-7 py-3.5 font-bold text-slate-800 hover:bg-slate-50 transition-all shadow-sm text-sm"
+            >
+              Send Speculative CV
             </Link>
           </motion.div>
         </div>
       </section>
 
-      {/* Why work with us */}
-      <section className="bg-white py-20 sm:py-24">
+      {/* Why work with us - 3D Ceramic Benefits */}
+      <section className="bg-slate-50/60 py-20 sm:py-24 border-b border-slate-100">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
           <ScrollReveal className="text-center mb-14">
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-900">
-              Why Work <span className="bg-gradient-to-r from-CareBusiness-600 to-care-500 bg-clip-text text-transparent">With Us</span>
+            <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200 px-4 py-1 text-xs font-bold text-[#004aad] mb-3">
+              Team Culture &amp; Rewards
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-navy-950 tracking-tight">
+              Why Work <span className="bg-gradient-to-r from-[#004aad] via-[#e61937] to-[#f59e0b] bg-clip-text text-transparent">With Us</span>
             </h2>
-            <p className="mt-4 text-navy-600 text-lg max-w-xl mx-auto">
-              We invest in our people because great care starts with a great team.
+            <p className="mt-4 text-slate-600 text-lg max-w-2xl mx-auto font-normal">
+              We invest deeply in our care team because exceptional client support begins with valued, supported carers.
             </p>
           </ScrollReveal>
+
           <ScrollRevealGroup className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" staggerDelay={0.08}>
-            {BENEFITS.map((b) => (
-              <ScrollRevealItem key={b.title}>
-                <div className="flex gap-4 p-5 rounded-2xl border border-CareBusiness-100 hover:shadow-lg hover:border-CareBusiness-300 transition-all duration-300 hover:-translate-y-1 group">
-                  <div className={`h-12 w-12 rounded-xl bg-gradient-to-br ${b.gradient} text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-110 transition-transform duration-300`}>
-                    <b.icon className="h-6 w-6" />
+            {BENEFITS.map((b, i) => {
+              const lipColor = b.accent === "blue" 
+                ? "from-[#004aad] to-blue-500" 
+                : b.accent === "red" 
+                  ? "from-[#e61937] to-rose-500" 
+                  : "from-[#f59e0b] to-amber-500";
+              const iconBg = b.accent === "blue"
+                ? "bg-gradient-to-br from-[#004aad] to-blue-600 shadow-blue-500/25"
+                : b.accent === "red"
+                  ? "bg-gradient-to-br from-[#e61937] to-rose-600 shadow-rose-500/25"
+                  : "bg-gradient-to-br from-[#f59e0b] to-amber-600 shadow-amber-500/25";
+
+              return (
+                <ScrollRevealItem key={b.title}>
+                  <div className="relative bg-white rounded-3xl p-7 border border-slate-200/80 shadow-[0_8px_30px_-10px_rgba(0,0,0,0.05)] hover:shadow-[0_16px_40px_-12px_rgba(0,0,0,0.1)] hover:-translate-y-1 transition-all duration-300 group overflow-hidden h-full flex flex-col justify-between">
+                    <div className={`absolute top-0 inset-x-0 h-1 bg-gradient-to-r ${lipColor}`} />
+                    
+                    <div>
+                      <div className={`h-12 w-12 rounded-2xl ${iconBg} text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-300 mb-5`}>
+                        <b.icon className="h-6 w-6" />
+                      </div>
+                      <h3 className="font-display text-xl font-bold text-navy-950 tracking-tight">{b.title}</h3>
+                      <p className="mt-2 text-sm text-slate-600 leading-relaxed font-normal">{b.desc}</p>
+                    </div>
+
+                    <div className="mt-6 pt-4 border-t border-slate-100 flex items-center text-xs font-semibold text-slate-400">
+                      Benefit &middot; 0{i + 1}
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="font-display text-lg font-bold text-navy-900">{b.title}</h3>
-                    <p className="mt-1 text-sm text-navy-500">{b.desc}</p>
-                  </div>
-                </div>
-              </ScrollRevealItem>
-            ))}
+                </ScrollRevealItem>
+              );
+            })}
           </ScrollRevealGroup>
+
+          {/* Team Photo Culture Showcase */}
+          <div className="mt-16 relative rounded-3xl bg-gradient-to-b from-white to-slate-50 border border-slate-200/90 p-8 sm:p-10 shadow-[0_15px_45px_-15px_rgba(0,0,0,0.06)] overflow-hidden">
+            <div className="grid lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-6 relative h-[280px] sm:h-[340px] rounded-2xl overflow-hidden border border-slate-200/80 shadow-md">
+                <Image
+                  src="/images/careers-team.jpg"
+                  alt="Double Crown Healthcare Team Members"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 500px"
+                  className="object-cover"
+                />
+              </div>
+              <div className="lg:col-span-6 text-left space-y-4">
+                <div className="inline-flex items-center gap-2 rounded-full bg-rose-50 border border-rose-200 px-3.5 py-1 text-xs font-bold text-[#e61937]">
+                  People-First Culture
+                </div>
+                <h3 className="font-display text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight leading-snug">
+                  Work With a Team That Truly Values and Supports You
+                </h3>
+                <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
+                  At Double Crown Healthcare, you are never just a number. Our management provides hands-on mentorship, paid travel allowances, mental health support, and clear pathways to SVQ Level 3 and supervisory roles.
+                </p>
+                <div className="pt-2 flex flex-wrap gap-2">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
+                    ✨ Full Scottish Induction
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
+                    🛡️ PVG Scheme Covered
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-white border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm">
+                    📈 Funded SVQ Certifications
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* Open roles */}
-      <section id="openings" className="bg-gradient-to-b from-CareBusiness-50/50 to-white py-20 sm:py-24 scroll-mt-20">
+      <section id="openings" className="bg-white py-20 sm:py-24 scroll-mt-20 border-b border-slate-100">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
           <ScrollReveal className="text-center mb-14">
-            <h2 className="font-display text-3xl sm:text-4xl font-bold text-navy-900">
-              Current <span className="bg-gradient-to-r from-gold-400 to-sunset-500 bg-clip-text text-transparent">Openings</span>
+            <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200 px-4 py-1 text-xs font-bold text-[#004aad] mb-3">
+              Current Vacancies
+            </div>
+            <h2 className="font-display text-3xl sm:text-4xl font-extrabold text-navy-950 tracking-tight">
+              Open Care <span className="bg-gradient-to-r from-[#004aad] to-blue-600 bg-clip-text text-transparent">Positions</span>
             </h2>
-            <p className="mt-4 text-navy-600 text-lg">
-              Don&apos;t see the right role? Send us your CV — we&apos;re always happy to hear
-              from talented care professionals.
+            <p className="mt-4 text-slate-600 text-lg max-w-2xl mx-auto font-normal">
+              Explore our current vacancies across Scotland. We provide full induction, PVG support, and ongoing career progression.
             </p>
           </ScrollReveal>
-          <ScrollRevealGroup className="space-y-4 max-w-3xl mx-auto" staggerDelay={0.1}>
+
+          <ScrollRevealGroup className="grid lg:grid-cols-2 gap-6 w-full" staggerDelay={0.1}>
             {initialJobs.map((role) => (
-              <ScrollRevealItem key={role.title}>
-                <div className="gradient-border-card bg-white rounded-2xl p-7 border border-CareBusiness-100 hover:shadow-lg hover:shadow-CareBusiness-500/5 hover:border-CareBusiness-300 transition-all duration-300 group">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <div>
-                      <h3 className="font-display text-lg font-bold text-navy-900">{role.title}</h3>
-                      <p className="text-sm text-navy-400 mt-1 font-medium">
-                        {role.type} &middot; {role.location}
+              <ScrollRevealItem key={role.id || role.title}>
+                <div className="relative bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 shadow-[0_8px_30px_-10px_rgba(0,0,0,0.05)] hover:shadow-lg transition-all duration-300 overflow-hidden group h-full flex flex-col justify-between">
+                  <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-[#004aad] to-blue-500" />
+                  
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 h-full">
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="inline-flex items-center gap-1 rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-[#004aad]">
+                          <Briefcase className="h-3.5 w-3.5" />
+                          {role.type}
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-bold text-slate-700">
+                          <MapPin className="h-3.5 w-3.5 text-slate-500" />
+                          {role.location}
+                        </span>
+                        {role.requiresSSSC && (
+                          <span className="inline-flex items-center gap-1 rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-bold text-[#b45309]">
+                            <ShieldCheck className="h-3.5 w-3.5" />
+                            SSSC Required
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="font-display text-xl font-bold text-navy-950 tracking-tight">
+                        {role.title}
+                      </h3>
+
+                      <p className="text-sm text-slate-600 line-clamp-2 font-normal leading-relaxed">
+                        {role.description}
                       </p>
-                      <p className="mt-2 text-sm text-navy-600 line-clamp-3">{role.description}</p>
                     </div>
+
                     <Link
                       href={`/careers/apply?role=${encodeURIComponent(role.title)}`}
-                      className="shrink-0 btn-shimmer inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-CareBusiness-500 to-CareBusiness-600 px-6 py-2.5 text-sm font-semibold text-white hover:from-CareBusiness-600 hover:to-CareBusiness-700 transition-all shadow-md hover:-translate-y-0.5"
+                      className="shrink-0 clay-btn-primary pressable-lift inline-flex items-center justify-center gap-2 px-6 py-3 font-bold text-white shadow-md text-sm"
                     >
-                      Apply <ArrowRight className="h-4 w-4" />
+                      Apply Now <ArrowRight className="h-4 w-4" />
                     </Link>
                   </div>
                 </div>
               </ScrollRevealItem>
             ))}
+
             {initialJobs.length === 0 && (
-              <div className="text-center py-10">
-                <p className="text-navy-500 italic">No current openings. Check back soon!</p>
+              <div className="col-span-full text-center py-12 bg-slate-50 rounded-3xl border border-slate-200">
+                <p className="text-slate-600 font-medium">No open positions currently listed.</p>
+                <Link
+                  href="/careers/apply"
+                  className="mt-4 inline-block text-sm font-bold text-[#004aad] hover:underline"
+                >
+                  Submit a speculative application &rarr;
+                </Link>
               </div>
             )}
           </ScrollRevealGroup>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="relative bg-gradient-to-br from-navy-950 via-CareBusiness-950 to-navy-950 text-white py-16 overflow-hidden">
-        <div className="absolute inset-0 opacity-[0.03] dot-grid" aria-hidden="true" />
-        <ScrollReveal>
-          <div className="relative mx-auto max-w-site px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="font-display text-2xl sm:text-3xl font-bold">
-              Ready to Make a <span className="bg-gradient-to-r from-gold-300 to-care-400 bg-clip-text text-transparent">Difference</span>?
-            </h2>
-            <p className="mt-4 text-navy-300 max-w-xl mx-auto">
-              Whether you&apos;re an experienced care professional or looking to start a career
-              in care, we&apos;d love to hear from you.
-            </p>
-            <Link
-              href="/careers/apply"
-              className="mt-6 btn-shimmer inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-CareBusiness-500 to-CareBusiness-600 px-7 py-3.5 font-semibold text-white hover:from-CareBusiness-400 hover:to-CareBusiness-500 transition-all shadow-lg hover:-translate-y-0.5"
-            >
-              Apply Now <ArrowRight className="h-5 w-5" />
-            </Link>
+      {/* CTA - Cupertino Ceramic Panel */}
+      <section className="bg-slate-50/60 py-16 sm:py-20">
+        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
+          <div className="relative rounded-3xl bg-white border border-slate-200/90 p-8 sm:p-12 shadow-[0_15px_45px_-15px_rgba(0,0,0,0.07)] text-center overflow-hidden">
+            <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#004aad] via-[#e61937] to-[#f59e0b]" />
+            
+            <ScrollReveal className="relative z-10 max-w-2xl mx-auto">
+              <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight">
+                Ready to Build Your Career in Care?
+              </h2>
+              <p className="mt-4 text-slate-600 text-base leading-relaxed">
+                Whether you are an experienced senior care worker or taking your first steps in health and social care, we provide the mentorship, competitive pay, and training you need.
+              </p>
+              <div className="mt-8 flex flex-wrap justify-center gap-4">
+                <Link
+                  href="/careers/apply"
+                  className="clay-btn-primary pressable-lift inline-flex items-center gap-2 px-7 py-3.5 font-bold text-white shadow-lg text-sm"
+                >
+                  Apply Online Today <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </ScrollReveal>
           </div>
-        </ScrollReveal>
+        </div>
       </section>
     </>
   );

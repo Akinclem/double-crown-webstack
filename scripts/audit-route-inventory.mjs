@@ -37,7 +37,7 @@ add("/api/admin/references/[id]/download-pdf", "GET", "PORTAL", "SUPER_ADMIN, SE
 add("/api/admin/staff", "GET POST", "PORTAL", "SUPER_ADMIN");
 add("/api/admin/staff/[id]", "PATCH", "PORTAL", "SUPER_ADMIN");
 add("/api/admin/staff/[id]", "DELETE", "DENIED", "None", "Returns 405; deactivate instead");
-add("/api/admin/stats", "GET", "PORTAL", "SUPER_ADMIN, SERVICE_MANAGER, DEPUTY_MANAGER, CARE_COORDINATOR");
+add("/api/admin/stats", "GET", "PORTAL", "SUPER_ADMIN, SERVICE_MANAGER, DEPUTY_MANAGER, CARE_COORDINATOR, QA_MANAGER");
 add("/api/applications", "GET", "PORTAL", "SUPER_ADMIN, SERVICE_MANAGER, DEPUTY_MANAGER, CARE_COORDINATOR");
 add("/api/applications", "POST", "PUBLIC", "None", "Same-origin multipart submission");
 add("/api/applications/[id]", "GET PATCH", "PORTAL", "SUPER_ADMIN, SERVICE_MANAGER, DEPUTY_MANAGER, CARE_COORDINATOR");

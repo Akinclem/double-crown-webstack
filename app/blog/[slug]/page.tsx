@@ -4,14 +4,13 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import BlogPostClient from "./BlogPostClient";
 import { toAbsoluteImageUrl } from "@/lib/blog-image";
 
-const BASE_URL = "https://www.carebusiness.com";
+const BASE_URL = "https://dccare.uk";
 
 interface Props {
     params: Promise<{ slug: string }>;
 }
 
-// Render at request time — blog post content is dynamic
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const resolvedParams = await params;
@@ -34,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
                 canonical: `/blog/${resolvedParams.slug}`,
             },
             openGraph: {
-                title: `${title} | Care Business Group`,
+                title: `${title} | Double Crown Healthcare`,
                 description: description ?? undefined,
                 type: "article",
                 images: [{ url: toAbsoluteImageUrl(post.coverImage, BASE_URL) }],
@@ -89,11 +88,11 @@ export default async function BlogPostPage({ params }: Props) {
             dateModified: post.updatedAt?.toISOString(),
             author: {
                 "@type": "Person",
-                name: post.author || "Care Business Group",
+                name: post.author || "Double Crown Healthcare",
             },
             publisher: {
                 "@type": "Organization",
-                name: "Care Business Group",
+                name: "Double Crown Healthcare",
                 logo: {
                     "@type": "ImageObject",
                     url: `${BASE_URL}/care_logo.png`,

@@ -4,7 +4,7 @@ import { SITE } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Cookie Policy",
   description:
-    "Learn how Care Business Group uses cookies and similar technologies, and how you can manage your preferences.",
+    "Learn how Double Crown Healthcare uses cookies and similar technologies, and how you can manage your preferences.",
   alternates: {
     canonical: "/cookies",
   },
@@ -14,16 +14,16 @@ export default function CookiePolicyPage() {
   return (
     <>
       <section className="page-header">
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="font-display text-4xl sm:text-5xl font-bold">Cookie Policy</h1>
-          <p className="mt-4 text-lg text-navy-200">
+        <div className="relative mx-auto max-w-site px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-navy-950 tracking-tight">Cookie Policy</h1>
+          <p className="mt-4 text-lg text-slate-600 font-medium">
             How we use cookies and similar technologies on this website.
           </p>
         </div>
       </section>
 
       <section className="bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 prose prose-navy max-w-none">
+        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8 prose prose-navy max-w-none">
           <p className="text-sm text-navy-500">Last updated: 30 March 2026</p>
 
           <h2 className="font-display text-2xl font-bold text-navy-900 mt-10">1. What are cookies?</h2>
@@ -70,10 +70,10 @@ export default function CookiePolicyPage() {
             If you have any questions about this Cookie Policy, please contact us:
           </p>
           <p className="text-navy-600">
-            <strong>{SITE.name} Limited</strong><br />
+            <strong>{SITE.name}</strong><br />
             {SITE.address}<br />
             Email:{" "}
-            <a href={`mailto:${SITE.email}`} className="text-CareBusiness-600 hover:underline">
+            <a href={`mailto:${SITE.email}`} className="text-brandBlue-600 hover:underline">
               {SITE.email}
             </a>
             <br />

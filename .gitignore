@@ -25,3 +25,6 @@ __pycache__
 # Generated local security/build artifacts
 audit-prod.json
 *.tsbuildinfo
+.private/
+public/screenshots/
+public/palette-preview.html

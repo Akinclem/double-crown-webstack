@@ -9,7 +9,8 @@ if (!connectionString) {
     process.exit(1);
 }
 
-const pool = new pg.Pool({ connectionString, ssl: { rejectUnauthorized: false } });
+const isLocal = connectionString?.includes("localhost") || connectionString?.includes("127.0.0.1");
+const pool = new pg.Pool({ connectionString, ssl: isLocal ? false : { rejectUnauthorized: false } });
 const adapter = new PrismaPg(pool);
 const prisma = new PrismaClient({ adapter } as any);
 

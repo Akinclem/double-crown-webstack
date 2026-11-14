@@ -242,7 +242,7 @@ export async function POST(req: NextRequest) {
             startAt,
             endAt
         );
-        const notifyEmailAddress = process.env.NOTIFY_EMAIL || SITE.email || "info@carebusiness.com";
+        const notifyEmailAddress = process.env.NOTIFY_EMAIL || SITE.email || "contact@dccare.uk";
 
         await enqueueEmail({
             toEmail: notifyEmailAddress,

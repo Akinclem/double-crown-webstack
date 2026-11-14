@@ -5,7 +5,7 @@ import { SITE } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "Complaints Policy",
   description:
-    "Read how Care Business Group handles complaints, concerns and feedback, and how to raise an issue with our service.",
+    "Read how Double Crown Healthcare handles complaints, concerns and feedback, and how to raise an issue with our service.",
   alternates: {
     canonical: "/complaints",
   },
@@ -15,21 +15,21 @@ export default function ComplaintsPage() {
   return (
     <>
       <section className="page-header">
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="font-display text-4xl sm:text-5xl font-bold">Complaints Policy</h1>
-          <p className="mt-4 text-lg text-navy-200">
+        <div className="relative mx-auto max-w-site px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-navy-950 tracking-tight">Complaints Policy</h1>
+          <p className="mt-4 text-lg text-slate-600 font-medium">
             How to raise a concern or make a complaint about our service.
           </p>
         </div>
       </section>
 
       <section className="bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 prose prose-navy max-w-none">
+        <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8 prose prose-navy max-w-none">
           <p className="text-sm text-navy-500">Last updated: 30 March 2026</p>
 
           <h2 className="font-display text-2xl font-bold text-navy-900 mt-10">1. Our commitment</h2>
           <p className="text-navy-600 leading-relaxed">
-            Care Business Group is committed to listening to concerns, responding fairly and
+            {SITE.name} is committed to listening to concerns, responding fairly and
             learning from complaints. We take all complaints seriously and aim to resolve issues
             promptly, respectfully and transparently. Complaints can help us put things right where
             something has gone wrong, explain what happened, and improve the quality of our service.
@@ -74,7 +74,7 @@ export default function ComplaintsPage() {
               {SITE.email}
             </a>
             <br />
-            <strong>By post:</strong> {SITE.name} Limited, {SITE.address}
+            <strong>By post:</strong> {SITE.name}, {SITE.address}
           </p>
 
           <h2 className="font-display text-2xl font-bold text-navy-900 mt-10">6. What information to include</h2>
@@ -104,8 +104,9 @@ export default function ComplaintsPage() {
           <p className="text-navy-600 leading-relaxed">
             If you remain unhappy after receiving our response, you can contact us again and ask for
             the matter to be reviewed internally by a more senior person where appropriate. You may
-            also have the right to raise a complaint with the relevant care regulator. Contact details
-            for external regulators will be added to this page once our service registration is complete.
+            also raise a complaint directly with Scotland&apos;s independent regulator, the <strong>Care Inspectorate</strong>, 
+            at any time: Compass House, 11 Riverside Drive, Dundee, DD1 4NY (Telephone: 0345 600 9527 | Email: enquiries@careinspectorate.gov.scot), 
+            quoting our Service Registration Number: <strong>{SITE.registrationNumber}</strong>.
           </p>
 
           <h2 className="font-display text-2xl font-bold text-navy-900 mt-10">10. Data protection complaints</h2>
@@ -117,7 +118,7 @@ export default function ComplaintsPage() {
               href="https://ico.org.uk"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-CareBusiness-600 hover:underline"
+              className="text-brandBlue-600 hover:underline"
             >
               ico.org.uk
             </a>.
@@ -128,24 +129,24 @@ export default function ComplaintsPage() {
             To make a complaint or discuss a concern, please contact:
           </p>
           <p className="text-navy-600">
-            <strong>{SITE.name} Limited</strong><br />
+            <strong>{SITE.name}</strong><br />
             {SITE.address}<br />
             Email:{" "}
-            <a href={`mailto:${SITE.email}`} className="text-CareBusiness-600 hover:underline">
+            <a href={`mailto:${SITE.email}`} className="text-brandBlue-600 hover:underline">
               {SITE.email}
             </a>
             <br />
             Phone: {SITE.phone}
           </p>
 
-          <div className="mt-10 p-6 rounded-2xl bg-CareBusiness-50 border border-CareBusiness-200">
+          <div className="mt-10 p-6 rounded-2xl bg-brandBlue-50/50 border border-brandBlue-100">
             <p className="text-navy-700 font-semibold mb-2">Need to speak to us about a concern?</p>
             <p className="text-sm text-navy-600 mb-4">
               We are here to help. Contact us directly or use our enquiry form.
             </p>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-xl bg-CareBusiness-600 px-6 py-3 font-semibold text-white hover:bg-CareBusiness-700 transition-all text-sm"
+              className="inline-flex items-center gap-2 rounded-xl bg-brandBlue-600 px-6 py-3 font-semibold text-white hover:bg-brandBlue-700 transition-all text-sm shadow-md shadow-brandBlue-600/20"
             >
               Contact Us
             </Link>

@@ -27,7 +27,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin/", "/api/"],
       },
     ],
-    sitemap: "https://www.carebusiness.com/sitemap.xml",
+    sitemap: "https://dccare.uk/sitemap.xml",
   };
 }
 

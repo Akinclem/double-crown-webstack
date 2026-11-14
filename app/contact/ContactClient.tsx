@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, Clock, Send, Shield, Loader2 } from "lucide-react";
 import { SITE } from "@/lib/constants";
@@ -59,227 +60,272 @@ export default function ContactClient() {
       {/* Header */}
       <section className="page-header">
         <div className="relative mx-auto max-w-site px-4 sm:px-6 lg:px-8 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4 }}
+            className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-200 px-4 py-1.5 text-xs sm:text-sm font-bold text-[#004aad] mb-6 shadow-sm"
+          >
+            <Shield className="h-4 w-4 text-[#f59e0b]" />
+            Direct Enquiries &middot; Free Care Assessment &middot; Scotland
+          </motion.div>
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="font-display text-4xl sm:text-5xl font-bold"
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="font-display text-4xl sm:text-5xl font-extrabold text-navy-950 tracking-tight"
           >
-            Contact Us
+            Contact Double Crown Healthcare
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="mt-4 text-lg text-navy-200 max-w-2xl mx-auto"
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="mt-4 text-lg text-slate-600 max-w-2xl mx-auto font-medium leading-relaxed"
           >
-            Whether you need care for yourself or a loved one, or you&apos;re interested in
-            joining our team — we&apos;re here to help.
+            Whether you need care for yourself, a family member, or wish to join our care team — our coordinators are ready to support you.
           </motion.p>
         </div>
       </section>
 
-      <section id="assessment-form" className="bg-white py-20 sm:py-24">
+      <section id="assessment-form" className="bg-slate-50/60 py-16 sm:py-24 border-b border-slate-100">
         <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-5 gap-12">
+          <div className="grid lg:grid-cols-5 gap-8 lg:gap-10">
             {/* Form */}
             <ScrollReveal direction="left" className="lg:col-span-3">
-              <h2 className="font-display text-2xl font-bold text-navy-900 mb-6">
-                Send Us a Message
-              </h2>
+              <div className="relative bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/80 shadow-[0_12px_40px_-15px_rgba(0,0,0,0.06)] overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#004aad] to-blue-500" />
 
-              {submitted ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="rounded-2xl bg-CareBusiness-50 border border-CareBusiness-200 p-10 text-center"
-                >
-                  <div className="mx-auto h-16 w-16 rounded-2xl bg-gradient-to-br from-care-500 to-care-600 text-white flex items-center justify-center mb-5 shadow-lg">
-                    <Send className="h-8 w-8" />
+                <div className="mb-8">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-blue-50 border border-blue-100 px-3 py-1 text-xs font-bold text-[#004aad] mb-3">
+                    Fast Response
                   </div>
-                  <h3 className="font-display text-2xl font-bold text-navy-900">
-                    Thank You!
-                  </h3>
-                  <p className="mt-2 text-navy-600 text-lg">
-                    We&apos;ve received your message and will be in touch within 24 hours.
+                  <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-navy-950 tracking-tight">
+                    Send Us a Message
+                  </h2>
+                  <p className="text-slate-600 text-sm mt-1">
+                    Fill out the form below and our care team will contact you within 24 hours.
                   </p>
-                </motion.div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-5">
-                  {error && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700"
-                    >
-                      {error}
-                    </motion.div>
-                  )}
-                  <HoneypotField />
-                  <div className="grid sm:grid-cols-2 gap-5">
-                    <div>
-                      <label htmlFor="firstName" className="block text-sm font-semibold text-navy-700 mb-1.5">
-                        First Name *
-                      </label>
-                      <input
-                        id="firstName"
-                        name="firstName"
-                        type="text"
-                        required
-                        className="w-full rounded-xl input-focus-ring px-4 py-3 text-navy-900 placeholder:text-navy-400 transition"
-                        placeholder="Jane"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="lastName" className="block text-sm font-semibold text-navy-700 mb-1.5">
-                        Last Name *
-                      </label>
-                      <input
-                        id="lastName"
-                        name="lastName"
-                        type="text"
-                        required
-                        className="w-full rounded-xl input-focus-ring px-4 py-3 text-navy-900 placeholder:text-navy-400 transition"
-                        placeholder="Smith"
-                      />
-                    </div>
-                  </div>
+                </div>
 
-                  <div className="grid sm:grid-cols-2 gap-5">
-                    <div>
-                      <label htmlFor="email" className="block text-sm font-semibold text-navy-700 mb-1.5">
-                        Email *
-                      </label>
-                      <input
-                        id="email"
-                        name="email"
-                        type="email"
-                        required
-                        className="w-full rounded-xl input-focus-ring px-4 py-3 text-navy-900 placeholder:text-navy-400 transition"
-                        placeholder="jane@example.com"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="phone" className="block text-sm font-semibold text-navy-700 mb-1.5">
-                        Phone
-                      </label>
-                      <input
-                        id="phone"
-                        name="phone"
-                        type="tel"
-                        className="w-full rounded-xl input-focus-ring px-4 py-3 text-navy-900 placeholder:text-navy-400 transition"
-                        placeholder="07xxx xxxxxx"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label htmlFor="type" className="block text-sm font-semibold text-navy-700 mb-1.5">
-                      Enquiry Type
-                    </label>
-                    <select
-                      id="type"
-                      name="type"
-                      className="w-full rounded-xl input-focus-ring px-4 py-3 text-navy-900 bg-white transition"
-                    >
-                      {ENQUIRY_TYPES.map((t) => (
-                        <option key={t} value={t}>{t}</option>
-                      ))}
-                    </select>
-                  </div>
-
-                  <div>
-                    <label htmlFor="message" className="block text-sm font-semibold text-navy-700 mb-1.5">
-                      Message *
-                    </label>
-                    <textarea
-                      id="message"
-                      name="message"
-                      required
-                      rows={5}
-                      className="w-full rounded-xl input-focus-ring px-4 py-3 text-navy-900 placeholder:text-navy-400 transition resize-y"
-                      placeholder="Tell us about your care needs or how we can help..."
-                    />
-                  </div>
-
-                  <motion.button
-                    type="submit"
-                    disabled={submitting}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
-                    className="w-full sm:w-auto btn-shimmer inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-CareBusiness-500 to-CareBusiness-600 px-8 py-3.5 font-semibold text-white hover:from-CareBusiness-600 hover:to-CareBusiness-700 transition-all shadow-md hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                {submitted ? (
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    className="rounded-2xl bg-emerald-50 border border-emerald-200 p-8 text-center"
                   >
-                    {submitting ? (
-                      <Loader2 className="h-5 w-5 animate-spin" />
-                    ) : (
-                      <Send className="h-5 w-5" />
+                    <div className="mx-auto h-16 w-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4 shadow-inner">
+                      <Send className="h-8 w-8" />
+                    </div>
+                    <h3 className="font-display text-2xl font-bold text-navy-950">
+                      Message Received!
+                    </h3>
+                    <p className="mt-2 text-slate-600 text-base">
+                      Thank you for contacting Double Crown Healthcare. A care coordinator will be in touch with you shortly.
+                    </p>
+                  </motion.div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-5">
+                    {error && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700 font-medium"
+                      >
+                        {error}
+                      </motion.div>
                     )}
-                    {submitting ? "Sending..." : "Send Message"}
-                  </motion.button>
-                </form>
-              )}
+                    <HoneypotField />
+                    <div className="grid sm:grid-cols-2 gap-5">
+                      <div>
+                        <label htmlFor="firstName" className="block text-sm font-bold text-navy-950 mb-1.5">
+                          First Name <span className="text-red-500">*</span>
+                        </label>
+                        <input
+                          id="firstName"
+                          name="firstName"
+                          type="text"
+                          required
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-navy-950 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#004aad]/20 focus:border-[#004aad] transition text-sm"
+                          placeholder="Jane"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="lastName" className="block text-sm font-bold text-navy-950 mb-1.5">
+                          Last Name <span className="text-red-500">*</span>
+                        </label>
+                        <input
+                          id="lastName"
+                          name="lastName"
+                          type="text"
+                          required
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-navy-950 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#004aad]/20 focus:border-[#004aad] transition text-sm"
+                          placeholder="Smith"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 gap-5">
+                      <div>
+                        <label htmlFor="email" className="block text-sm font-bold text-navy-950 mb-1.5">
+                          Email Address <span className="text-red-500">*</span>
+                        </label>
+                        <input
+                          id="email"
+                          name="email"
+                          type="email"
+                          required
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-navy-950 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#004aad]/20 focus:border-[#004aad] transition text-sm"
+                          placeholder="jane@example.com"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="phone" className="block text-sm font-bold text-navy-950 mb-1.5">
+                          Contact Phone Number
+                        </label>
+                        <input
+                          id="phone"
+                          name="phone"
+                          type="tel"
+                          className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-navy-950 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#004aad]/20 focus:border-[#004aad] transition text-sm"
+                          placeholder="07xxx xxxxxx"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label htmlFor="type" className="block text-sm font-bold text-navy-950 mb-1.5">
+                        Enquiry Type
+                      </label>
+                      <select
+                        id="type"
+                        name="type"
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-navy-950 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#004aad]/20 focus:border-[#004aad] transition text-sm"
+                      >
+                        {ENQUIRY_TYPES.map((t) => (
+                          <option key={t} value={t}>{t}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label htmlFor="message" className="block text-sm font-bold text-navy-950 mb-1.5">
+                        Your Message <span className="text-red-500">*</span>
+                      </label>
+                      <textarea
+                        id="message"
+                        name="message"
+                        required
+                        rows={4}
+                        className="w-full rounded-xl border border-slate-200 bg-slate-50/50 px-4 py-3 text-navy-950 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#004aad]/20 focus:border-[#004aad] transition text-sm resize-y"
+                        placeholder="Tell us about your care needs or questions..."
+                      />
+                    </div>
+
+                    <motion.button
+                      type="submit"
+                      disabled={submitting}
+                      whileHover={{ scale: 1.01 }}
+                      whileTap={{ scale: 0.99 }}
+                      className="w-full sm:w-auto clay-btn-primary pressable-lift inline-flex items-center justify-center gap-2 px-8 py-3.5 font-bold text-white shadow-lg disabled:opacity-50 disabled:cursor-not-allowed text-sm"
+                    >
+                      {submitting ? (
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                      ) : (
+                        <Send className="h-4 w-4" />
+                      )}
+                      {submitting ? "Sending..." : "Send Message"}
+                    </motion.button>
+                  </form>
+                )}
+              </div>
             </ScrollReveal>
 
             {/* Contact info sidebar */}
             <ScrollReveal direction="right" className="lg:col-span-2 space-y-6">
-              <div className="rounded-2xl bg-CareBusiness-50 border border-CareBusiness-200 p-7">
-                <h3 className="font-display text-lg font-bold text-navy-900 mb-5">
+              {/* General Contact */}
+              <div className="relative bg-white rounded-3xl p-7 sm:p-8 border border-slate-200/80 shadow-[0_10px_35px_-12px_rgba(0,0,0,0.06)] overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#e61937] via-rose-500 to-[#f59e0b]" />
+
+                <h3 className="font-display text-xl font-bold text-navy-950 mb-6 tracking-tight">
                   Get in Touch
                 </h3>
+
                 <ul className="space-y-5">
                   {[
-                    { icon: Phone, label: "Phone", content: SITE.phoneDisplay, href: `tel:${SITE.phone.replace(/\s/g, "")}` },
-                    { icon: Mail, label: "Email", content: SITE.email, href: `mailto:${SITE.email}` },
-                    { icon: MapPin, label: "Address", content: SITE.address },
+                    { icon: Phone, label: "Phone", content: SITE.phoneDisplay, href: `tel:${SITE.phone.replace(/\s/g, "")}`, color: "text-[#004aad] bg-blue-50" },
+                    { icon: Mail, label: "Email", content: SITE.email, href: `mailto:${SITE.email}`, color: "text-[#e61937] bg-rose-50" },
+                    { icon: MapPin, label: "Office Address", content: SITE.address, color: "text-[#b45309] bg-amber-50" },
                   ].map((item) => (
-                    <li key={item.label} className="flex gap-3 group">
-                      <div className="h-10 w-10 rounded-xl bg-CareBusiness-100 group-hover:bg-CareBusiness-600 flex items-center justify-center shrink-0 transition-colors duration-300">
-                        <item.icon className="h-5 w-5 text-CareBusiness-600 group-hover:text-white transition-colors" />
+                    <li key={item.label} className="flex gap-3.5 group items-start">
+                      <div className={`h-10 w-10 rounded-xl ${item.color} flex items-center justify-center shrink-0 shadow-inner mt-0.5`}>
+                        <item.icon className="h-5 w-5" />
                       </div>
                       <div>
-                        <p className="text-sm font-semibold text-navy-900">{item.label}</p>
+                        <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">{item.label}</p>
                         {item.href ? (
-                          <a href={item.href} className="text-sm text-CareBusiness-700 hover:underline">
+                          <a href={item.href} className="text-sm font-semibold text-navy-950 hover:text-[#004aad] transition-colors leading-snug">
                             {item.content}
                           </a>
                         ) : (
-                          <p className="text-sm text-navy-600">{item.content}</p>
+                          <p className="text-sm font-semibold text-navy-950 leading-snug">{item.content}</p>
                         )}
                       </div>
                     </li>
                   ))}
-                  <li className="flex gap-3 group">
-                    <div className="h-10 w-10 rounded-xl bg-CareBusiness-100 group-hover:bg-CareBusiness-600 flex items-center justify-center shrink-0 transition-colors duration-300">
-                      <Clock className="h-5 w-5 text-CareBusiness-600 group-hover:text-white transition-colors" />
+
+                  <li className="flex gap-3.5 group items-start">
+                    <div className="h-10 w-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center shrink-0 shadow-inner mt-0.5">
+                      <Clock className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-navy-900">Office Hours</p>
-                      <p className="text-sm text-navy-600">Mon – Fri: 08:00am – 6:00pm</p>
-                      <p className="text-sm text-navy-600">Sat: 10:00am – 4:00pm</p>
-                      <p className="text-xs text-navy-400 mt-1">For urgent care enquiries, please call us directly</p>
+                      <p className="text-xs font-bold text-slate-500 uppercase tracking-wider">Office &amp; On-Call Hours</p>
+                      <p className="text-sm font-semibold text-navy-950">Mon &ndash; Fri: 09:00am &ndash; 5:00pm</p>
+                      <p className="text-xs font-medium text-[#004aad] mt-1">24/7 On-call response for active clients</p>
                     </div>
                   </li>
                 </ul>
               </div>
 
-              <div className="rounded-2xl bg-navy-950 text-white p-7 relative overflow-hidden group">
-                <div className="absolute inset-0 opacity-[0.03] group-hover:opacity-[0.06] transition-opacity dot-grid dot-grid-sm" aria-hidden="true" />
-                <div className="relative">
-                  <div className="flex items-center gap-2 mb-3">
-                    <Shield className="h-5 w-5 text-CareBusiness-400" />
-                    <h3 className="font-display text-lg font-bold">Need Urgent Care?</h3>
+              {/* Urgent Care Card */}
+              <div className="relative bg-white rounded-3xl p-7 sm:p-8 border border-rose-200 shadow-[0_10px_35px_-12px_rgba(230,25,55,0.08)] overflow-hidden">
+                <div className="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-[#e61937] to-rose-600" />
+                
+                <div className="flex items-center gap-2.5 mb-3">
+                  <div className="h-8 w-8 rounded-lg bg-rose-50 text-[#e61937] flex items-center justify-center shrink-0">
+                    <Shield className="h-4 w-4" />
                   </div>
-                  <p className="text-sm text-navy-300 mb-5">
-                    If you need emergency or same-day care, call us directly and we&apos;ll do
-                    our best to arrange support as quickly as possible.
-                  </p>
-                  <a
-                    href={`tel:${SITE.phone.replace(/\s/g, "")}`}
-                    className="btn-shimmer inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-CareBusiness-500 to-CareBusiness-600 px-6 py-3 font-semibold text-white hover:from-CareBusiness-400 hover:to-CareBusiness-500 transition-all text-sm shadow-lg"
-                  >
-                    <Phone className="h-4 w-4" />
-                    Call Now
-                  </a>
+                  <h3 className="font-display text-lg font-bold text-navy-950">Need Urgent Support?</h3>
+                </div>
+
+                <p className="text-xs text-slate-600 mb-5 leading-relaxed font-normal">
+                  If you need urgent same-day care, hospital discharge assistance, or have an emergency, please call our direct helpline immediately.
+                </p>
+
+                <a
+                  href={`tel:${SITE.phone.replace(/\s/g, "")}`}
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#e61937] to-rose-600 px-5 py-3 font-bold text-white hover:from-rose-700 hover:to-rose-600 transition-all text-sm shadow-md"
+                >
+                  <Phone className="h-4 w-4" />
+                  Call Directly: {SITE.phone}
+                </a>
+              </div>
+
+              {/* Coordination Team Photo Card */}
+              <div className="relative bg-white rounded-3xl overflow-hidden border border-slate-200/90 shadow-sm">
+                <div className="relative h-44 w-full">
+                  <Image
+                    src="/images/contact-team.jpg"
+                    alt="Double Crown Healthcare coordination desk"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 400px"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/20 to-transparent flex items-end p-4">
+                    <p className="text-xs font-semibold text-white">
+                      Friendly Care Coordinators based in Beith, Renfrewshire
+                    </p>
+                  </div>
                 </div>
               </div>
             </ScrollReveal>

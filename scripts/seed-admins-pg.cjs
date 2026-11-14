@@ -38,9 +38,11 @@ if (!process.env.FALLBACK_ADMIN_PASSWORD) {
 console.log(`🚀 Connecting to Supabase...\n`);
 console.log(`Connection host: ${connectionString.includes('pooler') ? 'pooler' : 'direct'}\n`);
 
+const isLocal = connectionString?.includes("localhost") || connectionString?.includes("127.0.0.1");
+
 const client = new Client({
     connectionString,
-    ssl: {
+    ssl: isLocal ? false : {
         rejectUnauthorized: false
     }
 });

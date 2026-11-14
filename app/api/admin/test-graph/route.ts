@@ -12,7 +12,7 @@ export async function GET(req: NextRequest) {
     const tenantId = process.env.AZURE_TENANT_ID ? "Configured" : "MISSING";
     const clientId = process.env.AZURE_CLIENT_ID ? "Configured" : "MISSING";
     const clientSecret = process.env.AZURE_CLIENT_SECRET ? "Configured" : "MISSING";
-    const organiserEmail = process.env.AZURE_ORGANISER_EMAIL || SITE.email || "info@carebusiness.com";
+    const organiserEmail = process.env.AZURE_ORGANISER_EMAIL || SITE.email || "contact@dccare.uk";
 
     try {
         const token = await getGraphAccessToken();
@@ -23,7 +23,7 @@ export async function GET(req: NextRequest) {
         const testEnd = new Date(now.getTime() + 15 * 60 * 1000);
         
         const testMeeting = await createTeamsMeeting({
-            subject: "[DIAGNOSTIC TEST] CareBusiness Teams Graph Test",
+            subject: "[DIAGNOSTIC TEST] Double Crown Teams Graph Test",
             description: "<p>Diagnostic test for Microsoft Teams integration.</p>",
             startAt: now,
             endAt: testEnd,

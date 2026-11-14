@@ -108,7 +108,7 @@ export async function GET(
             });
 
             // Centered Contact Information Line
-            const footerContactText = `Tel: ${SITE.phoneDisplay}  •  ${SITE.email}  •  www.carebusiness.com`;
+            const footerContactText = `Tel: ${SITE.phoneDisplay}  •  ${SITE.email}  •  www.dccare.uk`;
             const contactTextW = fontRegular.widthOfTextAtSize(footerContactText, 6.8);
             page.drawText(footerContactText, {
                 x: (pageWidth - contactTextW) / 2,
@@ -229,13 +229,13 @@ export async function GET(
                 state.y -= (scaledLogo.height + 5);
             }
 
-            drawWrappedText("Care Business Group LIMITED", 'bold', 11.5, rgb(0.08, 0.16, 0.3), 'center');
+            drawWrappedText("DOUBLE CROWN HEALTHCARE LIMITED", 'bold', 11.5, rgb(0.08, 0.16, 0.3), 'center');
             state.y -= 1;
             drawWrappedText(`${SITE.address}`, 'regular', 8, rgb(0.4, 0.45, 0.5), 'center');
             state.y -= 1;
             drawWrappedText(`Company Reg No: ${SITE.companyNumber}  |  Tel: ${SITE.phoneDisplay}  |  Email: ${SITE.email}`, 'regular', 8, rgb(0.4, 0.45, 0.5), 'center');
             state.y -= 1;
-            drawWrappedText(`www.carebusiness.com`, 'regular', 8, rgb(0.4, 0.45, 0.5), 'center');
+            drawWrappedText(`www.dccare.uk`, 'regular', 8, rgb(0.4, 0.45, 0.5), 'center');
 
             state.y -= 4;
             state.page.drawLine({
@@ -277,7 +277,7 @@ export async function GET(
         // Formal Opening
         drawWrappedText(`Dear ${application.firstName},`, 'bold', 9);
         state.y -= 2;
-        drawWrappedText(`Following your application and successful interview performance, Care Business Group Limited is delighted to offer you employment for the position of ${terms.role || "Care Assistant"}. We were very impressed by your experience and believe you will be a valuable addition to our team.`, 'regular');
+        drawWrappedText(`Following your application and successful interview performance, Double Crown Healthcare Limited is delighted to offer you employment for the position of ${terms.role || "Care Assistant"}. We were very impressed by your experience and believe you will be a valuable addition to our team.`, 'regular');
         state.y -= 6;
 
         // Dynamic Yellow Condition Box
@@ -390,9 +390,9 @@ export async function GET(
             state.y -= 22;
         }
 
-        drawWrappedText("Manager Name Akinnubi", 'bold', 9.5, rgb(0.08, 0.16, 0.3));
-        drawWrappedText("Chief Executive Officer (CEO)", 'italic', 8, rgb(0.3, 0.35, 0.4));
-        drawWrappedText("Care Business Group Limited", 'regular', 8, rgb(0.4, 0.45, 0.5));
+        drawWrappedText(SITE.registeredManager, 'bold', 9.5, rgb(0.08, 0.16, 0.3));
+        drawWrappedText("Registered Manager & Director", 'italic', 8, rgb(0.3, 0.35, 0.4));
+        drawWrappedText("Double Crown Healthcare Limited", 'regular', 8, rgb(0.4, 0.45, 0.5));
 
 
         // ===============================================================
@@ -431,7 +431,7 @@ export async function GET(
 
         if (isAccepted) {
             const sigName = terms.signatureName || candidateName;
-            const declText = `I, ${sigName}, hereby formally accept this Conditional Offer of Employment for the position of ${terms.role || "Care Assistant"} with Care Business Group Limited on the terms and conditions set out in this letter. I confirm that I agree to undertake all required pre-employment compliance checks, including PVG Scheme Membership / Enhanced DBS screening and UK Right to Work verification.`;
+            const declText = `I, ${sigName}, hereby formally accept this Conditional Offer of Employment for the position of ${terms.role || "Care Assistant"} with Double Crown Healthcare Limited on the terms and conditions set out in this letter. I confirm that I agree to undertake all required pre-employment compliance checks, including PVG Scheme Membership / Enhanced DBS screening and UK Right to Work verification.`;
 
             const declWords = declText.split(" ");
             let declLines: string[] = [];

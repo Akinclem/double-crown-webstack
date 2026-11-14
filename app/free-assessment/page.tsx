@@ -4,12 +4,12 @@ import { JsonLd } from "@/components/seo/JsonLd";
 export const metadata: Metadata = {
   title: "Book a Free Care Assessment | No Obligation",
   description:
-    "Arrange a free, no-obligation home care assessment with Care Business Group. We listen, explain your options and help you find the right level of support.",
+    "Arrange a free, no-obligation home care assessment with Double Crown Healthcare. We listen, explain your options and help you find the right level of support.",
   alternates: {
     canonical: "/free-assessment",
   },
   openGraph: {
-    title: "Book a Free Care Assessment | Care Business Group",
+    title: "Book a Free Care Assessment | Double Crown Healthcare",
     description:
       "Arrange a free, no-obligation home care assessment. We listen, explain your options and help you find the right level of support in Scotland.",
     images: [{ url: "/images/og-default.jpg", width: 1200, height: 630 }],

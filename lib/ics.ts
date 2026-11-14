@@ -52,11 +52,11 @@ export function generateIcs(event: IcsEventParams): string {
     const lines = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Care Business Group//Recruitment Portal//EN",
+        "PRODID:-//Double Crown Healthcare//Recruitment Portal//EN",
         "CALSCALE:GREGORIAN",
         "METHOD:REQUEST",
         "BEGIN:VEVENT",
-        `UID:${event.id}@carebusiness.com`,
+        `UID:${event.id}@dccare.uk`,
         `DTSTAMP:${dtStamp}`,
         `DTSTART;TZID=${tz}:${dtStart}`,
         `DTEND;TZID=${tz}:${dtEnd}`,

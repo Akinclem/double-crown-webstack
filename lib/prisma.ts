@@ -11,11 +11,13 @@ const connectionString = process.env.DATABASE_URL?.replace(/^["']|["']$/g, '');
 // - connectionTimeoutMillis: fail fast rather than hang
 // - idleTimeoutMillis: shorter than pgBouncer's server_idle_timeout (600 s default)
 // - max: keep pool small for serverless — each function invocation gets its own pool
+const isLocal = connectionString?.includes("localhost") || connectionString?.includes("127.0.0.1");
+
 const pool = new pg.Pool({
   connectionString,
-  ssl: { rejectUnauthorized: false }, // Supabase uses a self-signed CA on the pooler
+  ssl: isLocal ? false : { rejectUnauthorized: false }, // Supabase uses a self-signed CA on the pooler
   max: 5,
-  connectionTimeoutMillis: 10_000,  // fail after 10 s if can't connect
+  connectionTimeoutMillis: 3_500,   // fail fast after 3.5 s if DB is unreachable
   idleTimeoutMillis: 30_000,        // release idle connections after 30 s
   allowExitOnIdle: true,
 });

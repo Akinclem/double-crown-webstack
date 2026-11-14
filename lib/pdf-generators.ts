@@ -157,8 +157,8 @@ export async function generateApplicationCvPdfBuffer(app: any): Promise<Buffer> 
             });
         }
 
-        page.drawText("Care Business Group LIMITED", {
-            x: (pageWidth - fontBold.widthOfTextAtSize("Care Business Group LIMITED", 11.5)) / 2,
+        page.drawText("DOUBLE CROWN HEALTHCARE LIMITED", {
+            x: (pageWidth - fontBold.widthOfTextAtSize("DOUBLE CROWN HEALTHCARE LIMITED", 11.5)) / 2,
             y: pageHeight - margin - 50,
             size: 11.5,
             font: fontBold,
@@ -207,7 +207,7 @@ export async function generateApplicationCvPdfBuffer(app: any): Promise<Buffer> 
             color: rgb(0.2, 0.25, 0.35),
         });
 
-        const webUrl = "www.carebusiness.com";
+        const webUrl = "www.dccare.uk";
         page.drawText(webUrl, {
             x: (pageWidth - fontRegular.widthOfTextAtSize(webUrl, 7.5)) / 2,
             y: footerLineY - 14,
@@ -376,7 +376,7 @@ export async function generateApplicationCvPdfBuffer(app: any): Promise<Buffer> 
     if (app.coverLetter) listBlocks.push({ title: "Cover Letter & Supporting Notes", text: sanitize(app.coverLetter) });
     if (app.experienceDetails) listBlocks.push({ title: "Care Experience & Key Skills Overview", text: sanitize(app.experienceDetails) });
     if (listBlocks.length === 0) {
-        listBlocks.push({ title: "Care Experience Summary", text: `Applicant applied for ${sanitize(app.role)} role at Care Business Group. Confirmed suitable care background and flexible availability.` });
+        listBlocks.push({ title: "Care Experience Summary", text: `Applicant applied for ${sanitize(app.role)} role at Double Crown Healthcare. Confirmed suitable care background and flexible availability.` });
     }
 
     // Estimate height for Section 4
@@ -744,7 +744,7 @@ export async function generateReferencePdfBuffer(refReq: any): Promise<Buffer> {
             { label: "Overall Recommendation", value: recLabel },
             { label: "Electronic Signature", value: sanitize(refReq.refereeSignature || refReq.refereeName) },
             { label: "Signature Date & Time", value: refReq.refereeConfirmDate ? new Date(refReq.refereeConfirmDate).toLocaleString("en-GB") : new Date().toLocaleString("en-GB") },
-            { label: "Verification Standard", value: "Submitted via Care Business Secure Referee Portal" },
+            { label: "Verification Standard", value: "Submitted via Double Crown Secure Referee Portal" },
             ...(refReq.additionalComments ? [{ label: "Additional Referee Comments", value: sanitize(refReq.additionalComments, 3000), fullWidth: true }] : []),
         ]);
     }
@@ -827,7 +827,7 @@ export async function generateOfferPdfBuffer(application: any, offer: any): Prom
             color: rgb(0.2, 0.25, 0.35),
         });
 
-        const webUrl = "www.carebusiness.com";
+        const webUrl = "www.dccare.uk";
         page.drawText(webUrl, {
             x: (pageWidth - fontRegular.widthOfTextAtSize(webUrl, 7.5)) / 2,
             y: footerLineY - 14,
@@ -1029,9 +1029,9 @@ export async function generateOfferPdfBuffer(application: any, offer: any): Prom
         y -= (scaledSig.height + 4);
     } else y -= 24;
 
-    page1.drawText("Manager Name Akinnubi", { x: margin, y, size: 9.5, font: fontBold, color: rgb(0.08, 0.16, 0.3) });
+    page1.drawText(SITE.registeredManager, { x: margin, y, size: 9.5, font: fontBold, color: rgb(0.08, 0.16, 0.3) });
     y -= 11;
-    page1.drawText("Chief Executive Officer (CEO)", { x: margin, y, size: 8.5, font: fontBold, color: rgb(0.3, 0.35, 0.45) });
+    page1.drawText("Registered Manager & Director", { x: margin, y, size: 8.5, font: fontBold, color: rgb(0.3, 0.35, 0.45) });
     y -= 10;
     page1.drawText(SITE.name, { x: margin, y, size: 8.5, font: fontRegular, color: rgb(0.4, 0.45, 0.52) });
 

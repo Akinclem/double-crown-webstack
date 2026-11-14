@@ -5,6 +5,29 @@ import { BLOG_ROLES, requirePortal } from "@/lib/security";
 
 export const dynamic = "force-dynamic";
 
+import { SEED_POSTS } from "@/lib/blog-seed";
+
+function getFallbackPosts(where: { category?: string; featured?: boolean; slug?: string }) {
+    let result = SEED_POSTS.map((p, idx) => ({
+        ...p,
+        id: `seed-${idx + 1}-${p.slug}`,
+        author: "Double Crown Healthcare Team",
+        createdAt: new Date(Date.now() - (idx + 1) * 3 * 86400000).toISOString(),
+        updatedAt: new Date(Date.now() - (idx + 1) * 3 * 86400000).toISOString(),
+    }));
+
+    if (where.category && where.category !== "All") {
+        result = result.filter(p => p.category.toLowerCase() === where.category!.toLowerCase());
+    }
+    if (where.featured) {
+        result = result.filter(p => p.featured);
+    }
+    if (where.slug) {
+        result = result.filter(p => p.slug === where.slug);
+    }
+    return result;
+}
+
 export async function GET(req: NextRequest) {
     const { searchParams } = new URL(req.url);
     const category = searchParams.get("category");
@@ -36,10 +59,13 @@ export async function GET(req: NextRequest) {
             where,
             orderBy: { createdAt: "desc" },
         });
-        return NextResponse.json(posts);
+        if (posts.length > 0) {
+            return NextResponse.json(posts);
+        }
+        return NextResponse.json(getFallbackPosts({ category: category || undefined, featured: featured === "true", slug: slug || undefined }));
     } catch (error) {
-        console.error("[blog] GET failed:", error);
-        return NextResponse.json([], { status: 200 }); // empty array so UI renders gracefully
+        console.error("[blog] GET failed, serving fallback seed posts:", error);
+        return NextResponse.json(getFallbackPosts({ category: category || undefined, featured: featured === "true", slug: slug || undefined }), { status: 200 });
     }
 }
 
@@ -78,7 +104,7 @@ export async function POST(req: NextRequest) {
                 excerpt,
                 content,
                 coverImage: normalizeCoverImagePath(coverImage),
-                author: author || "Care Business Group",
+                author: author || "Double Crown Healthcare",
                 category: category || "Care Advice",
                 tags: tags || null,
                 published: published ?? false,

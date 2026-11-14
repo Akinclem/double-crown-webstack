@@ -4,7 +4,7 @@ import { SITE } from "@/lib/constants";
 export const metadata: Metadata = {
     title: "Terms and Conditions",
     description:
-        "Read the terms governing use of the Care Business Group website, including acceptable use, content, enquiries and liability.",
+        "Read the terms governing use of the Double Crown Healthcare website, including acceptable use, content, enquiries and liability.",
     alternates: {
         canonical: "/terms",
     },
@@ -14,16 +14,16 @@ export default function TermsPage() {
     return (
         <>
             <section className="page-header">
-                <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
-                    <h1 className="font-display text-4xl sm:text-5xl font-bold">Terms of Service</h1>
-                    <p className="mt-4 text-lg text-navy-200">
+                <div className="relative mx-auto max-w-site px-4 sm:px-6 lg:px-8 text-center">
+                    <h1 className="font-display text-4xl sm:text-5xl font-extrabold text-navy-950 tracking-tight">Terms of Service</h1>
+                    <p className="mt-4 text-lg text-slate-600 font-medium">
                         The terms and conditions governing use of our website and services.
                     </p>
                 </div>
             </section>
 
             <section className="bg-white py-16 sm:py-20">
-                <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 prose prose-navy max-w-none">
+                <div className="mx-auto max-w-site px-4 sm:px-6 lg:px-8 prose prose-navy max-w-none">
                     <p className="text-sm text-navy-500">Last updated: 30 March 2026</p>
 
                     <h2 className="font-display text-2xl font-bold text-navy-900 mt-10">1. About These Terms</h2>
@@ -35,7 +35,7 @@ export default function TermsPage() {
 
                     <h2 className="font-display text-2xl font-bold text-navy-900 mt-10">2. About Us</h2>
                     <p className="text-navy-600 leading-relaxed">
-                        This website is operated by {SITE.name} Limited, a company registered in Scotland
+                        This website is operated by {SITE.name}, a company registered in Scotland
                         (Company No. {SITE.companyNumber}), with registered address: {SITE.address}.
                     </p>
 
@@ -95,7 +95,7 @@ export default function TermsPage() {
                         For questions about these Terms, please contact us:
                     </p>
                     <p className="text-navy-600">
-                        Email: <a href={`mailto:${SITE.email}`} className="text-CareBusiness-600 hover:underline">{SITE.email}</a><br />
+                        Email: <a href={`mailto:${SITE.email}`} className="text-brandBlue-600 hover:underline">{SITE.email}</a><br />
                         Phone: {SITE.phone}<br />
                         Address: {SITE.address}
                     </p>

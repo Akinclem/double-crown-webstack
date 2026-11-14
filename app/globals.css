@@ -8,6 +8,14 @@
     --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
     --motion-fast: 160ms;
     --motion-medium: 220ms;
+    
+    /* Double Crown Healthcare Official Logo Spectrum */
+    --color-primary-blue: #004aad;
+    --color-primary-blue-rgb: 0, 74, 173;
+    --color-sunset-orange: #f59e0b;
+    --color-sunset-orange-rgb: 245, 158, 11;
+    --color-peak-red: #e61937;
+    --color-peak-red-rgb: 230, 25, 55;
   }
 
   html {
@@ -31,21 +39,41 @@
 @layer components {
 
   /* Page header shared pattern */
+  /* Page header shared pattern (Cupertino Ceramic White & Specular Brand Ambience) */
   .page-header {
-    @apply bg-gradient-to-br from-navy-950 via-navy-900 to-CareBusiness-900 text-white py-16 sm:py-24 relative overflow-hidden;
+    @apply bg-gradient-to-b from-slate-50 via-white to-slate-50/80 text-navy-950 py-10 sm:py-14 lg:py-16 relative overflow-hidden border-b border-slate-200/80;
+  }
+
+  .page-header h1 {
+    @apply font-display text-navy-950 font-extrabold tracking-tight !important;
+  }
+
+  .page-header p {
+    @apply text-slate-600 leading-relaxed font-normal !important;
   }
 
   .page-header::before {
     content: "";
-    @apply absolute inset-0 opacity-[0.04];
-    background-image: radial-gradient(circle at 20% 50%, white 1px, transparent 1px),
-      radial-gradient(circle at 80% 20%, white 1px, transparent 1px);
-    background-size: 60px 60px;
+    @apply absolute top-0 inset-x-0 h-1 z-10;
+    background: linear-gradient(90deg, transparent 0%, rgba(0, 74, 173, 0.4) 30%, rgba(230, 25, 55, 0.4) 60%, rgba(245, 158, 11, 0.4) 85%, transparent 100%);
+  }
+
+  .page-header::after {
+    content: "";
+    @apply absolute inset-0 pointer-events-none;
+    background: radial-gradient(circle at 20% 30%, rgba(0, 74, 173, 0.08) 0%, transparent 55%),
+      radial-gradient(circle at 80% 20%, rgba(230, 25, 55, 0.06) 0%, transparent 50%),
+      radial-gradient(circle at 60% 80%, rgba(245, 158, 11, 0.06) 0%, transparent 50%);
   }
 
   /* Decorative dot grid patterns (use with aria-hidden="true") */
   .dot-grid {
     background-image: radial-gradient(circle, white 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  .dot-grid-dark {
+    background-image: radial-gradient(circle, theme(colors.navy.200) 1px, transparent 1px);
     background-size: 32px 32px;
   }
 
@@ -61,10 +89,15 @@
     background-size: 48px 48px;
   }
 
-  /* Gradient text utility */
+  /* Gradient text utility — Double Crown Logo Spectrum */
   .gradient-text {
     @apply bg-clip-text text-transparent;
-    background-image: linear-gradient(135deg, #2979d6, #22c55e, #f59e0b);
+    background-image: linear-gradient(135deg, #004aad 0%, #e61937 60%, #f59e0b 100%);
+  }
+
+  .gradient-spectrum-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #004aad 0%, #2563eb 30%, #e61937 70%, #f59e0b 100%);
   }
 
   /* Gradient border card */
@@ -76,7 +109,7 @@
     content: "";
     @apply absolute inset-0 rounded-2xl;
     padding: 1.5px;
-    background: linear-gradient(135deg, #2979d6, #22c55e, #f59e0b, #f97316, #ef4444);
+    background: linear-gradient(135deg, #004aad, #e61937, #f59e0b, #eff6ff);
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask-composite: exclude;
     -webkit-mask-composite: xor;
@@ -91,10 +124,10 @@
   /* Animated gradient mesh background for hero */
   .gradient-mesh {
     background:
-      radial-gradient(ellipse at 20% 50%, rgba(41, 121, 214, 0.15) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 20%, rgba(34, 197, 94, 0.1) 0%, transparent 50%),
-      radial-gradient(ellipse at 60% 80%, rgba(245, 158, 11, 0.08) 0%, transparent 50%),
-      radial-gradient(ellipse at 10% 90%, rgba(249, 115, 22, 0.06) 0%, transparent 50%);
+      radial-gradient(ellipse at 20% 50%, rgba(0, 74, 173, 0.18) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 20%, rgba(245, 158, 11, 0.14) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 80%, rgba(230, 25, 55, 0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 10% 90%, rgba(0, 74, 173, 0.08) 0%, transparent 50%);
     animation: meshDrift 20s ease-in-out infinite;
   }
 
@@ -146,7 +179,7 @@
 
   .input-focus-ring:focus {
     @apply border-CareBusiness-500 ring-4 ring-CareBusiness-500/10 outline-none;
-    box-shadow: 0 0 0 4px rgba(41, 121, 214, 0.1), 0 1px 2px rgba(0, 0, 0, 0.05);
+    box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.1), 0 1px 2px rgba(0, 0, 0, 0.05);
   }
 
   /* Ripple effect for buttons */
@@ -157,13 +190,13 @@
   /* Scroll progress bar */
   .scroll-progress {
     @apply fixed top-0 left-0 h-[3px] z-[60];
-    background: linear-gradient(90deg, #ef4444, #f97316, #f59e0b, #22c55e, #2979d6, #1a237e);
+    background: linear-gradient(90deg, #0d9488, #0f766e, #d4af37, #fdf6e2, #0d9488);
     transform-origin: left;
   }
 
-  /* Rainbow accent bar */
+  /* Rainbow / Spectrum accent bar */
   .rainbow-bar {
-    background: linear-gradient(90deg, #ef4444, #f97316, #f59e0b, #22c55e, #2979d6, #1a237e);
+    background: linear-gradient(90deg, #004aad 0%, #2563eb 30%, #e61937 65%, #f59e0b 100%);
   }
 
   /* Glass card effect */
@@ -178,9 +211,340 @@
   }
 
   .glow-hover:hover {
-    box-shadow: 0 0 40px rgba(41, 121, 214, 0.15), 0 0 80px rgba(41, 121, 214, 0.05);
+    box-shadow: 0 0 40px rgba(0, 74, 173, 0.2), 0 0 80px rgba(0, 74, 173, 0.08);
+  }
+
+  /* ════════════ CUPERTINO CERAMIC & 3D CLAYMORPHISM ════════════ */
+  
+  /* 3D Clay Ceramic Card */
+  .clay-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 24px;
+    box-shadow: 
+      inset 3px 3px 6px 0 rgba(255, 255, 255, 1),
+      inset -3px -3px 6px 0 rgba(0, 74, 173, 0.04),
+      0 12px 30px 0 rgba(0, 74, 173, 0.08),
+      0 2px 6px 0 rgba(0, 0, 0, 0.03);
+    transition: transform var(--motion-medium) var(--ease-out-strong), box-shadow var(--motion-medium) var(--ease-out-strong), border-color var(--motion-medium);
+  }
+  
+  .clay-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 74, 173, 0.25);
+    box-shadow: 
+      inset 4px 4px 8px 0 rgba(255, 255, 255, 1),
+      inset -4px -4px 8px 0 rgba(0, 74, 173, 0.07),
+      0 20px 40px 0 rgba(0, 74, 173, 0.14);
+  }
+
+  /* 3D Clay Ceramic White Button */
+  .clay-btn {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 
+      inset 2.5px 2.5px 5px 0 rgba(255, 255, 255, 1),
+      inset -2.5px -2.5px 5px 0 rgba(0, 0, 0, 0.05),
+      0 6px 16px 0 rgba(0, 0, 0, 0.06);
+    border-radius: 14px;
+    color: #0f172a;
+    transition: all var(--motion-fast) var(--ease-out-strong);
+  }
+
+  .clay-btn:hover {
+    transform: translateY(-2px);
+    color: #004aad;
+    border-color: rgba(0, 74, 173, 0.3);
+    box-shadow: 
+      inset 3px 3px 6px 0 rgba(255, 255, 255, 1),
+      inset -3px -3px 6px 0 rgba(0, 74, 173, 0.07),
+      0 12px 24px 0 rgba(0, 74, 173, 0.12);
+  }
+
+  .clay-btn:active {
+    transform: translateY(1px);
+    box-shadow: 
+      inset 1.5px 1.5px 3px 0 rgba(0, 0, 0, 0.1),
+      inset -1.5px -1.5px 3px 0 rgba(255, 255, 255, 0.9),
+      0 2px 6px 0 rgba(0, 0, 0, 0.04);
+  }
+
+  /* 3D Clay Primary: Crown Royal Blue (#004aad) */
+  .clay-btn-primary,
+  .clay-btn-blue {
+    background: linear-gradient(135deg, #0056cc 0%, #004aad 100%);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: white !important;
+    box-shadow: 
+      inset 2.5px 2.5px 5px 0 rgba(255, 255, 255, 0.5),
+      inset -2.5px -2.5px 5px 0 rgba(0, 0, 0, 0.28),
+      0 12px 28px 0 rgba(0, 74, 173, 0.38);
+    border-radius: 14px;
+    transition: all var(--motion-fast) var(--ease-out-strong);
+  }
+
+  .clay-btn-primary:hover,
+  .clay-btn-blue:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      inset 3px 3px 6px 0 rgba(255, 255, 255, 0.6),
+      inset -3px -3px 6px 0 rgba(0, 0, 0, 0.32),
+      0 18px 36px 0 rgba(0, 74, 173, 0.48);
+  }
+
+  .clay-btn-primary:active,
+  .clay-btn-blue:active {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  /* 3D Clay Urgent Action: Scottish Royal Red (#e61937) */
+  .clay-btn-red {
+    background: linear-gradient(135deg, #ff2a4a 0%, #e61937 100%);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    color: white !important;
+    box-shadow: 
+      inset 2.5px 2.5px 5px 0 rgba(255, 255, 255, 0.5),
+      inset -2.5px -2.5px 5px 0 rgba(0, 0, 0, 0.28),
+      0 12px 28px 0 rgba(230, 25, 55, 0.4);
+    border-radius: 14px;
+    transition: all var(--motion-fast) var(--ease-out-strong);
+  }
+
+  .clay-btn-red:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      inset 3px 3px 6px 0 rgba(255, 255, 255, 0.6),
+      inset -3px -3px 6px 0 rgba(0, 0, 0, 0.32),
+      0 18px 36px 0 rgba(230, 25, 55, 0.5);
+  }
+
+  .clay-btn-red:active {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  /* 3D Clay Auxiliary: Crown Amber-Gold (#f59e0b) */
+  .clay-btn-yellow {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: white !important;
+    box-shadow: 
+      inset 2.5px 2.5px 5px 0 rgba(255, 255, 255, 0.6),
+      inset -2.5px -2.5px 5px 0 rgba(0, 0, 0, 0.24),
+      0 12px 28px 0 rgba(245, 158, 11, 0.42);
+    border-radius: 14px;
+    transition: all var(--motion-fast) var(--ease-out-strong);
+  }
+
+  .clay-btn-yellow:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+      inset 3px 3px 6px 0 rgba(255, 255, 255, 0.7),
+      inset -3px -3px 6px 0 rgba(0, 0, 0, 0.28),
+      0 18px 36px 0 rgba(245, 158, 11, 0.52);
+  }
+
+  .clay-btn-yellow:active {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  /* 3D Clay Tabs Tray */
+  .clay-tabs-tray {
+    background: #e2e8f0;
+    padding: 6px 8px;
+    border-radius: 980px;
+    box-shadow: 
+      inset 2.5px 2.5px 6px rgba(0, 0, 0, 0.12),
+      inset -2.5px -2.5px 6px rgba(255, 255, 255, 0.95),
+      0 1px 2px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+  }
+
+  /* 3D Clay Tab */
+  .clay-3d-tab {
+    background: transparent;
+    border: none;
+    font-size: 13.5px;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 980px;
+    cursor: pointer;
+    transition: all 0.22s var(--ease-apple);
+  }
+
+  .clay-3d-tab.active {
+    background: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 
+      inset 2px 2px 4px rgba(255, 255, 255, 1),
+      inset -2px -2px 4px rgba(0, 74, 173, 0.1),
+      0 8px 18px -3px rgba(0, 74, 173, 0.18),
+      0 2px 6px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Vivid Spectrum Writings */
+  .writing-blue {
+    color: #004aad;
+  }
+  .writing-red {
+    color: #e61937;
+  }
+  .writing-yellow {
+    color: #d97706;
+  }
+
+  .clay-input {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(0, 74, 173, 0.15);
+    box-shadow: 
+      inset 2px 2px 4px 0 rgba(0, 74, 173, 0.04),
+      inset -2px -2px 4px 0 rgba(255, 255, 255, 0.85);
+    border-radius: 14px;
+    transition: all var(--motion-fast) ease;
+  }
+
+  .clay-input:focus {
+    background: #ffffff;
+    border-color: rgba(0, 74, 173, 0.5);
+    box-shadow: 
+      inset 2px 2px 4px 0 rgba(0, 74, 173, 0.04),
+      inset -2px -2px 4px 0 rgba(255, 255, 255, 1),
+      0 0 0 4px rgba(0, 74, 173, 0.12);
+    outline: none;
+  }
+
+  /* 3D Clay Badges */
+  .clay-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .clay-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    border-radius: 980px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .badge-blue-3d {
+    background: #ffffff;
+    border: 1px solid rgba(0, 74, 173, 0.18);
+    color: #004aad;
+    box-shadow: 
+      inset 2px 2px 4px rgba(255, 255, 255, 1),
+      inset -2px -2px 4px rgba(0, 74, 173, 0.06),
+      0 6px 14px rgba(0, 74, 173, 0.12);
+  }
+
+  .badge-red-3d {
+    background: #ffffff;
+    border: 1px solid rgba(230, 25, 55, 0.2);
+    color: #e61937;
+    box-shadow: 
+      inset 2px 2px 4px rgba(255, 255, 255, 1),
+      inset -2px -2px 4px rgba(230, 25, 55, 0.06),
+      0 6px 14px rgba(230, 25, 55, 0.14);
+  }
+
+  .badge-yellow-3d {
+    background: #ffffff;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    color: #b45309;
+    box-shadow: 
+      inset 2px 2px 4px rgba(255, 255, 255, 1),
+      inset -2px -2px 4px rgba(245, 158, 11, 0.08),
+      0 6px 14px rgba(245, 158, 11, 0.15);
+  }
+
+  /* 3D Stat Strip Card */
+  .stat-card-3d {
+    background: #ffffff;
+    border-radius: 22px;
+    padding: 24px;
+    text-align: center;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    box-shadow: 
+      inset 2px 2px 5px rgba(255, 255, 255, 1),
+      inset -2px -2px 5px rgba(0, 0, 0, 0.03),
+      0 10px 24px -5px rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .stat-card-3d:hover {
+    transform: translateY(-4px);
+  }
+
+  .stat-number {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .stat-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #475569;
+  }
+
+  /* Glassmorphic buttons and tabs */
+  .glass-btn {
+    @apply bg-white/10 backdrop-blur-md border border-white/20 text-white font-medium shadow-md hover:bg-white/20 active:bg-white/10 transition-all duration-200;
+  }
+  
+  .glass-btn-primary {
+    @apply bg-CareBusiness-500/10 backdrop-blur-md border border-CareBusiness-400/30 text-CareBusiness-300 font-semibold shadow-lg hover:bg-CareBusiness-500/20 active:bg-CareBusiness-500/10 transition-all duration-200;
+  }
+
+  .glass-tab {
+    @apply bg-white/5 backdrop-blur-sm border border-white/10 text-white/70 hover:bg-white/10 px-4 py-2 rounded-xl transition-all duration-200 cursor-pointer;
+  }
+  .glass-tab-active {
+    @apply bg-white/20 backdrop-blur-md border border-white/30 text-white px-4 py-2 rounded-xl shadow-md transition-all duration-200 cursor-pointer;
+  }
+
+  /* Claymorphic tabs */
+  .clay-tab {
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 
+      inset 1px 1px 2px 0 rgba(255, 255, 255, 0.8),
+      inset -1px -1px 2px 0 rgba(13, 148, 136, 0.03),
+      2px 2px 6px 0 rgba(0, 0, 0, 0.02);
+    border-radius: 12px;
+    color: var(--color-primary-blue);
+    transition: all var(--motion-fast) ease;
+    cursor: pointer;
+  }
+  
+  .clay-tab-active {
+    background: rgba(13, 148, 136, 0.15);
+    border: 1px solid rgba(13, 148, 136, 0.25);
+    box-shadow: 
+      inset 2px 2px 4px 0 rgba(13, 148, 136, 0.2),
+      inset -2px -2px 4px 0 rgba(255, 255, 255, 0.5),
+      3px 3px 8px 0 rgba(13, 148, 136, 0.1);
+    border-radius: 12px;
+    color: var(--color-primary-blue);
+    font-weight: 600;
+    transition: all var(--motion-fast) ease;
+    cursor: pointer;
+  }
+
+  /* Underlying gradient lighting blob */
+  .glow-blob {
+    @apply absolute rounded-full blur-3xl opacity-20 pointer-events-none mix-blend-screen;
+    background: radial-gradient(circle, rgba(13, 148, 136, 0.4) 0%, rgba(212, 175, 55, 0.2) 60%, transparent 100%);
   }
 }
+
 
 @media (hover: hover) and (pointer: fine) {
   .pressable-lift {
@@ -281,9 +645,30 @@
   .animate-spin-slow {
     animation: spin 20s linear infinite;
   }
+
+  /* Marquee animation classes */
+  .animate-marquee {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-duration, 40s) linear infinite;
+  }
+  .animate-marquee-reverse {
+    display: flex;
+    width: max-content;
+    animation: marquee var(--marquee-duration, 40s) linear infinite reverse;
+  }
 }
 
 /* ═══════ KEYFRAMES ═══════ */
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
 
 @keyframes fadeIn {
   from {
@@ -457,6 +842,103 @@
   }
 }
 
+/* ═══════ APPLE LIQUID GLASS EFFECTS (dashersw/liquid-glass-js inspired) ═══════ */
+
+.liquid-glass {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.42) 100%
+  );
+  backdrop-filter: blur(24px) saturate(190%);
+  -webkit-backdrop-filter: blur(24px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 
+    0 12px 36px -8px rgba(0, 74, 173, 0.12),
+    0 4px 12px -2px rgba(0, 0, 0, 0.04),
+    inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 2px 0 rgba(0, 74, 173, 0.08);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(255, 255, 255, 0.55) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 
+    0 20px 48px -10px rgba(0, 74, 173, 0.2),
+    0 8px 16px -4px rgba(0, 74, 173, 0.08),
+    inset 0 2px 2px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 3px 0 rgba(0, 74, 173, 0.12);
+  transform: translateY(-2px);
+}
+
+.liquid-glass-dock {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(248, 250, 252, 0.65) 100%
+  );
+  backdrop-filter: blur(28px) saturate(200%);
+  -webkit-backdrop-filter: blur(28px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 
+    0 16px 40px -12px rgba(0, 74, 173, 0.15),
+    0 2px 8px 0 rgba(0, 0, 0, 0.04),
+    inset 0 1px 2px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1.5px 2px 0 rgba(0, 74, 173, 0.06);
+}
+
+.liquid-glass-button {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 74, 173, 0.92) 0%,
+    rgba(37, 99, 235, 0.88) 100%
+  );
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 
+    0 10px 24px -6px rgba(0, 74, 173, 0.4),
+    0 2px 6px 0 rgba(0, 74, 173, 0.2),
+    inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.2);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.liquid-glass-button:hover {
+  background: linear-gradient(
+    135deg,
+    rgba(0, 74, 173, 1) 0%,
+    rgba(30, 64, 175, 0.95) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 
+    0 16px 32px -8px rgba(0, 74, 173, 0.5),
+    0 4px 12px 0 rgba(0, 74, 173, 0.3),
+    inset 0 2px 2px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -2px 3px 0 rgba(0, 0, 0, 0.25);
+  transform: translateY(-1.5px) scale(1.02);
+}
+
+.liquid-glass-pill {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.82) 0%,
+    rgba(255, 255, 255, 0.52) 100%
+  );
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 
+    0 6px 20px -4px rgba(0, 74, 173, 0.08),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 1.5px 0 rgba(0, 74, 173, 0.05);
+}
+
 /* ═══════ REDUCED MOTION ═══════ */
 
 @media (prefers-reduced-motion: reduce) {
@@ -472,4 +954,506 @@
   html {
     scroll-behavior: auto;
   }
+}
+
+
+/* ═══════ FLUID RESPONSIVE SITE CONTAINERS ═══════ */
+.max-w-site,
+.max-w-site-wide,
+.max-w-7xl,
+.max-w-6xl {
+  width: 100%;
+  max-width: min(96vw, 2400px) !important;
+}
+
+
+/* ═══════ COMPREHENSIVE DARK MODE THEME & HIGH-CONTRAST TYPOGRAPHY ═══════ */
+
+/* Theme Toggle Button Visibility & Styling (Light vs Dark) */
+.theme-show-when-dark {
+  display: none !important;
+}
+.theme-show-when-light {
+  display: inline-flex !important;
+}
+.theme-toggle-btn {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border: 1.5px solid rgba(0, 74, 173, 0.25);
+}
+
+html.dark .theme-show-when-light {
+  display: none !important;
+}
+html.dark .theme-show-when-dark {
+  display: inline-flex !important;
+}
+html.dark .theme-toggle-btn {
+  background-color: #fef3c7 !important;
+  color: #0f172a !important;
+  border: 1.5px solid #fbbf24 !important;
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.25) !important;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html.dark body {
+  background-color: #0b1120 !important;
+  color: #f8fafc !important;
+}
+
+/* Header Bar, Logo Badge & Navigation Dock in Dark Mode */
+html.dark .site-header-bar {
+  background-color: rgba(11, 17, 32, 0.92) !important;
+  border-bottom-color: rgba(148, 163, 184, 0.16) !important;
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6) !important;
+}
+
+html.dark .site-logo-badge {
+  background-color: transparent !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html.dark .liquid-glass-dock-bar {
+  background: linear-gradient(180deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.88) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.22) !important;
+  box-shadow:
+    0 16px 40px -12px rgba(0, 0, 0, 0.6),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark .site-nav-link {
+  color: #e2e8f0 !important;
+}
+
+html.dark .site-nav-link:hover {
+  color: #60a5fa !important;
+  background-color: rgba(51, 65, 85, 0.6) !important;
+}
+
+html.dark .site-nav-link-active {
+  color: #60a5fa !important;
+  background-color: #0f172a !important;
+  box-shadow:
+    0 4px 14px -2px rgba(0, 0, 0, 0.55),
+    inset 0 1px 1.5px rgba(96, 165, 250, 0.35) !important;
+}
+
+/* LiquidGlassCard, LiquidGlassPill & LiquidGlassButton in Dark Mode */
+html.dark .liquid-glass-card {
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.92) 100%) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  box-shadow:
+    0 20px 45px -12px rgba(0, 0, 0, 0.65),
+    inset 0 1px 1px rgba(255, 255, 255, 0.1) !important;
+}
+
+html.dark .liquid-glass-card-blue {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.96) 0%,
+    rgba(30, 41, 59, 0.92) 60%,
+    rgba(30, 58, 138, 0.35) 100%
+  ) !important;
+  border-color: rgba(96, 165, 250, 0.28) !important;
+  box-shadow:
+    0 20px 45px -12px rgba(0, 0, 0, 0.65),
+    inset 0 1px 1px rgba(96, 165, 250, 0.18) !important;
+}
+
+html.dark .liquid-glass-card-gold {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.96) 0%,
+    rgba(30, 41, 59, 0.92) 60%,
+    rgba(120, 53, 15, 0.32) 100%
+  ) !important;
+  border-color: rgba(251, 191, 36, 0.28) !important;
+  box-shadow:
+    0 20px 45px -12px rgba(0, 0, 0, 0.65),
+    inset 0 1px 1px rgba(251, 191, 36, 0.18) !important;
+}
+
+html.dark .liquid-glass-card-pearl,
+html.dark .liquid-glass-card-neutral {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 23, 42, 0.96) 0%,
+    rgba(30, 41, 59, 0.92) 100%
+  ) !important;
+  border-color: rgba(148, 163, 184, 0.25) !important;
+}
+
+html.dark .liquid-glass-rim {
+  opacity: 0.22 !important;
+}
+
+html.dark .liquid-glass-pill-item {
+  background-color: rgba(30, 41, 59, 0.92) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 4px 16px -2px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.dark .liquid-glass-btn-secondary,
+html.dark .liquid-glass-btn-subtle {
+  background-color: rgba(30, 41, 59, 0.92) !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 6px 20px -4px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Page Headers & Section Surfaces */
+html.dark .page-header {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% -15%, rgba(37, 99, 235, 0.22), transparent),
+    radial-gradient(ellipse 50% 45% at 85% 20%, rgba(245, 158, 11, 0.12), transparent),
+    radial-gradient(ellipse 40% 35% at 15% 75%, rgba(230, 25, 55, 0.12), transparent),
+    linear-gradient(180deg, #0f172a 0%, #0b1120 100%) !important;
+}
+
+html.dark .page-header::after {
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.3), rgba(245, 158, 11, 0.3), transparent) !important;
+}
+
+html.dark .bg-white,
+html.dark .bg-\[\#f8fafc\],
+html.dark .bg-\[\#f8fafd\],
+html.dark .bg-navy-50 {
+  background-color: #0f172a !important;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/40,
+html.dark .bg-slate-50\/50,
+html.dark .bg-slate-50\/60,
+html.dark .bg-slate-50\/70,
+html.dark .bg-slate-50\/80,
+html.dark .bg-slate-50\/90,
+html.dark .bg-slate-100,
+html.dark .bg-slate-100\/90,
+html.dark .bg-slate-100\/80,
+html.dark .bg-slate-100\/70,
+html.dark .bg-slate-100\/60,
+html.dark .bg-slate-100\/50 {
+  background-color: rgba(30, 41, 59, 0.82) !important;
+  box-shadow: none !important;
+}
+
+html.dark .bg-white\/95,
+html.dark .bg-white\/90,
+html.dark .bg-white\/85,
+html.dark .bg-white\/80,
+html.dark .bg-white\/75,
+html.dark .bg-white\/70,
+html.dark .bg-white\/65,
+html.dark .bg-white\/60 {
+  background-color: rgba(15, 23, 42, 0.9) !important;
+}
+
+/* Light Gradients -> Dark Gradients (All Fractional Variants) */
+html.dark .from-white,
+html.dark .from-white\/90,
+html.dark .from-white\/85,
+html.dark .from-white\/80,
+html.dark .from-slate-50,
+html.dark .from-slate-50\/80,
+html.dark .from-slate-50\/70,
+html.dark .from-slate-50\/60,
+html.dark .from-slate-50\/50,
+html.dark .from-slate-50\/40,
+html.dark .from-blue-50\/50,
+html.dark .from-blue-50\/40,
+html.dark .from-CareBusiness-50,
+html.dark .from-CareBusiness-50\/50,
+html.dark .from-CareBusiness-50\/60 {
+  --tw-gradient-from: #0f172a var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(15 23 42 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+html.dark .via-white,
+html.dark .via-white\/70,
+html.dark .via-white\/60,
+html.dark .via-white\/50,
+html.dark .via-slate-50,
+html.dark .via-slate-50\/70,
+html.dark .via-slate-50\/50,
+html.dark .via-blue-50\/20,
+html.dark .via-blue-50\/30 {
+  --tw-gradient-to: rgb(15 23 42 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #131c31 var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+}
+
+html.dark .to-white,
+html.dark .to-white\/90,
+html.dark .to-white\/80,
+html.dark .to-white\/50,
+html.dark .to-white\/30,
+html.dark .to-slate-50,
+html.dark .to-slate-50\/80,
+html.dark .to-slate-50\/70,
+html.dark .to-slate-50\/50,
+html.dark .to-slate-50\/40,
+html.dark .to-slate-100\/50,
+html.dark .to-brandBlue-50\/40,
+html.dark .to-gold-50\/40,
+html.dark .to-blue-50\/30,
+html.dark .to-amber-50\/20 {
+  --tw-gradient-to: #162033 var(--tw-gradient-to-position) !important;
+}
+
+/* Claymorphic & Liquid Glass Surfaces in Dark Mode */
+html.dark .clay-card,
+html.dark .clay-card-sm,
+html.dark .clay-panel {
+  background: linear-gradient(145deg, rgba(30, 41, 59, 0.94), rgba(15, 23, 42, 0.96)) !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  box-shadow:
+    0 20px 45px -15px rgba(0, 0, 0, 0.65),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08) !important;
+}
+
+html.dark .clay-btn,
+html.dark .clay-badge {
+  background: rgba(30, 41, 59, 0.92) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  color: #f8fafc !important;
+  box-shadow: 0 8px 20px -6px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.dark .liquid-glass,
+html.dark .liquid-glass-dock,
+html.dark .liquid-glass-pill {
+  background: linear-gradient(
+    135deg,
+    rgba(30, 41, 59, 0.9) 0%,
+    rgba(15, 23, 42, 0.84) 100%
+  ) !important;
+  border-color: rgba(148, 163, 184, 0.24) !important;
+  box-shadow:
+    0 16px 40px -12px rgba(0, 0, 0, 0.6),
+    inset 0 1px 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Borders & Dividers in Dark Mode */
+html.dark .border-white,
+html.dark .border-white\/90,
+html.dark .border-white\/80,
+html.dark .border-white\/70,
+html.dark .border-white\/60,
+html.dark .border-white\/50,
+html.dark .border-slate-100,
+html.dark .border-slate-100\/80,
+html.dark .border-slate-200,
+html.dark .border-slate-200\/60,
+html.dark .border-slate-200\/70,
+html.dark .border-slate-200\/80,
+html.dark .border-slate-200\/90,
+html.dark .border-slate-300,
+html.dark .border-navy-100,
+html.dark .border-navy-200,
+html.dark .border-CareBusiness-100,
+html.dark .border-CareBusiness-200 {
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+/* Tinted Badges & Soft Accent Containers */
+html.dark .bg-blue-50,
+html.dark .bg-blue-50\/90,
+html.dark .bg-blue-50\/80,
+html.dark .bg-blue-50\/70,
+html.dark .bg-CareBusiness-50,
+html.dark .bg-CareBusiness-100 {
+  background-color: rgba(37, 99, 235, 0.22) !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+}
+
+html.dark .bg-rose-50,
+html.dark .bg-red-50,
+html.dark .bg-red-50\/90,
+html.dark .bg-red-50\/80,
+html.dark .bg-brandRed-50 {
+  background-color: rgba(225, 29, 72, 0.22) !important;
+  border-color: rgba(251, 113, 133, 0.35) !important;
+}
+
+html.dark .bg-amber-50,
+html.dark .bg-amber-50\/95,
+html.dark .bg-amber-50\/90,
+html.dark .bg-amber-50\/80,
+html.dark .bg-amber-100,
+html.dark .bg-amber-100\/80,
+html.dark .bg-brandGold-50 {
+  background-color: rgba(245, 158, 11, 0.2) !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+}
+
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-100 {
+  background-color: rgba(16, 185, 129, 0.2) !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+
+/* ═══════ HIGH-CONTRAST FONTS & WRITINGS IN DARK MODE ═══════ */
+
+/* Primary Headings & Strong Text */
+html.dark .text-slate-950,
+html.dark .text-slate-900,
+html.dark .text-slate-800,
+html.dark .text-navy-950,
+html.dark .text-navy-900,
+html.dark .text-navy-800,
+html.dark .text-gray-900,
+html.dark .text-gray-800 {
+  color: #f8fafc !important;
+}
+
+/* Secondary Body Text */
+html.dark .text-slate-700,
+html.dark .text-navy-700,
+html.dark .text-gray-700 {
+  color: #e2e8f0 !important;
+}
+
+/* Standard Paragraph Text */
+html.dark .text-slate-600,
+html.dark .text-navy-600,
+html.dark .text-gray-600 {
+  color: #cbd5e1 !important;
+}
+
+/* Muted / Subtitles / Captions */
+html.dark .text-slate-500,
+html.dark .text-navy-500,
+html.dark .text-slate-400,
+html.dark .text-navy-400,
+html.dark .text-gray-500 {
+  color: #94a3b8 !important;
+}
+
+/* Gradient Clipped Text ("Respect & Standards" etc.) in Dark Mode */
+html.dark .bg-clip-text.text-transparent {
+  background-image: linear-gradient(to right, #60a5fa, #fb7185, #fbbf24) !important;
+}
+
+/* Brand Spectrum Writings — Luminous High-Contrast Variants for Dark Mode */
+html.dark .text-\[\#004aad\],
+html.dark .writing-blue,
+html.dark .text-brandBlue-500,
+html.dark .text-brandBlue-600,
+html.dark .text-brandBlue-700,
+html.dark .text-CareBusiness-500,
+html.dark .text-CareBusiness-600,
+html.dark .text-CareBusiness-700,
+html.dark .text-CareBusiness-800,
+html.dark .text-blue-600,
+html.dark .text-blue-700,
+html.dark .text-blue-800 {
+  color: #60a5fa !important;
+}
+
+html.dark .text-\[\#e61937\],
+html.dark .writing-red,
+html.dark .text-brandRed-500,
+html.dark .text-brandRed-600,
+html.dark .text-brandRed-700,
+html.dark .text-rose-600,
+html.dark .text-rose-700,
+html.dark .text-red-600,
+html.dark .text-red-700 {
+  color: #fb7185 !important;
+}
+
+html.dark .text-\[\#b45309\],
+html.dark .text-\[\#d97706\],
+html.dark .writing-yellow,
+html.dark .text-brandGold-600,
+html.dark .text-brandGold-700,
+html.dark .text-amber-600,
+html.dark .text-amber-700,
+html.dark .text-amber-800,
+html.dark .text-amber-900 {
+  color: #fbbf24 !important;
+}
+
+html.dark .text-emerald-600,
+html.dark .text-emerald-700,
+html.dark .text-emerald-800 {
+  color: #34d399 !important;
+}
+
+/* Form Inputs, Textareas & Selects in Dark Mode */
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark textarea,
+html.dark select {
+  background-color: rgba(30, 41, 59, 0.92) !important;
+  color: #f8fafc !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Prose / Rich Content Typography in Dark Mode */
+html.dark .prose {
+  color: #cbd5e1 !important;
+}
+
+html.dark .prose h1,
+html.dark .prose h2,
+html.dark .prose h3,
+html.dark .prose h4,
+html.dark .prose strong,
+html.dark .prose th {
+  color: #f8fafc !important;
+}
+
+html.dark .prose a {
+  color: #60a5fa !important;
+}
+
+html.dark .prose td,
+html.dark .prose li {
+  color: #cbd5e1 !important;
+}
+
+/* Ensure Admin .page-header elements have high contrast in Light Mode */
+html:not(.dark) .page-header .text-CareBusiness-300,
+html:not(.dark) .page-header .text-gold-300 {
+  color: #004aad !important;
+}
+html:not(.dark) .page-header .text-navy-200 {
+  color: #475569 !important;
+}
+html:not(.dark) .page-header .bg-white\/10 {
+  background-color: rgba(0, 74, 173, 0.08) !important;
+  border-color: rgba(0, 74, 173, 0.2) !important;
+}
+
+/* Admin Sub-Pages & Tables Light/Dark Mode Harmony */
+html:not(.dark) .page-header h1.text-white,
+html:not(.dark) .page-header h2.text-white {
+  color: #020617 !important;
+}
+
+html.dark .bg-gray-50,
+html.dark .bg-gray-100 {
+  background-color: #0f172a !important;
+}
+
+html.dark .border-gray-100,
+html.dark .border-gray-200,
+html.dark .border-gray-300 {
+  border-color: rgba(148, 163, 184, 0.22) !important;
+}
+
+html.dark .text-gray-400 {
+  color: #94a3b8 !important;
 }
